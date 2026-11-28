@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="nl" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stappenplan The Glow Room</title>
+<style>
+  :root{--pink:#B08A5B;--pink-d:#7A5A33;--pink-m:#E8D9C3;--pink-l:#FAF5EE;--ink:#2A241E;--muted:#7A7066;--line:#EFE6DA;--bg:#FFFFFF}
+  *{box-sizing:border-box;min-width:0}
+  html,body{overflow-x:hidden}
+  body{margin:0;font-family:-apple-system, "SF Pro Display", "SF Pro Text", BlinkMacSystemFont, system-ui, sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;font-size:16px}
+  a{color:var(--pink-d)}
+  .wrap{max-width:820px;margin:0 auto;padding:0 16px 60px}
+  .hero{background:var(--pink-l);padding:40px 16px 30px;text-align:center;border-bottom:1px solid var(--line)}
+  .hero .k{font-size:12px;font-weight:700;letter-spacing:2px;color:var(--pink-d);text-transform:uppercase}
+  .hero h1{font-size:34px;margin:10px 0 6px;letter-spacing:-.4px}
+  .hero p{margin:0;color:var(--muted);font-weight:500}
+  .bar{height:10px;background:var(--pink-m);border-radius:99px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+  .bar i{display:block;height:100%;width:0;background:var(--pink);border-radius:99px;transition:width .3s}
+  .bar.small{height:7px;margin-top:14px}
+  .hero .bar{max-width:420px;margin:22px auto 0}
+  .hero small{display:block;margin-top:8px;font-weight:700;color:var(--pink-d);font-size:13px}
+  .info{border:1px solid var(--line);background:#fff;border-radius:16px;padding:16px 18px;margin:24px 0 0}
+  .info h3{margin:0 0 8px;font-size:16px}
+  .info p{margin:4px 0;font-size:14px}
+  .group{margin-top:30px}
+  .ghead{display:flex;align-items:center;gap:12px;padding:13px 18px;border-radius:14px;background:var(--pink);color:#fff;margin-bottom:12px;flex-wrap:wrap}
+  .ghead b{font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+  .ghead span{font-size:13px;opacity:.9;font-weight:500}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+  .tile{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);background:#fff;border-radius:16px;padding:16px 16px 14px;transition:.18s;min-height:132px}
+  .tile:hover,.tile:focus-visible{border-color:var(--pink);transform:translateY(-2px);box-shadow:0 8px 22px rgba(122,90,51,.12)}
+  .tile .n{font-size:30px;font-weight:800;color:var(--pink);line-height:1;letter-spacing:-1px}
+  .tile .t{font-size:16px;font-weight:700;margin-top:6px}
+  .tile .s{font-size:12.5px;color:var(--muted);font-weight:500;flex:1}
+  .tile .p{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--pink-d);margin-top:8px}
+  .tile .p .bar{flex:1;height:6px;border:0;background:var(--pink-l)}
+  .tile.complete{background:var(--pink-l);border-color:var(--pink-m)}
+  .tile.complete .p::after{content:"✓";background:var(--pink);color:#fff;border-radius:99px;width:18px;height:18px;display:grid;place-content:center;font-size:11px}
+  .sec{padding-top:18px}
+  .sechead{position:sticky;top:0;z-index:5;background:#fff;padding:12px 0 14px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+  .back{all:unset;cursor:pointer;font-size:13px;font-weight:700;color:var(--pink-d);padding:6px 0}
+  .sk{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--pink);margin-top:8px}
+  .sechead h2{margin:2px 0 0;font-size:26px;display:flex;align-items:baseline;gap:12px;letter-spacing:-.3px;flex-wrap:wrap}
+  .bign{font-size:24px;font-weight:800;color:#fff;background:var(--pink);border-radius:10px;padding:2px 10px}
+  .secsub{margin:4px 0 0;color:var(--muted);font-weight:500;font-size:14px}
+  .sc{display:block;text-align:right;font-weight:700;color:var(--muted);margin-top:5px;font-size:12px}
+  .step{border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;background:#fff;transition:.2s}
+  .step.done{background:var(--pink-l);border-color:var(--pink-m)}
+  .head{display:flex;gap:12px;align-items:flex-start}
+  .head input{appearance:none;flex:none;width:26px;height:26px;border:2px solid var(--pink);border-radius:8px;margin:1px 0 0;cursor:pointer;display:grid;place-content:center;background:#fff}
+  .head input:checked{background:var(--pink)}
+  .head input:checked::after{content:"✓";color:#fff;font-weight:800;font-size:15px}
+  .ht{flex:1;cursor:pointer}
+  .sn{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.5px;color:var(--pink-d);background:var(--pink-l);border:1px solid var(--pink-m);border-radius:6px;padding:1px 7px;margin-bottom:5px}
+  .head h3{margin:0;font-size:17px}
+  .head p{margin:2px 0 0;color:var(--muted);font-size:14px;font-weight:500}
+  .chev{flex:none;font-size:26px;line-height:1;color:var(--pink);transition:transform .2s;cursor:pointer;margin-top:2px}
+  .step.open .chev{transform:rotate(90deg)}
+  .step .body{display:none;margin:14px 0 0 38px}
+  .step.open .body{display:block}
+  .where{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:10px}
+  .where b{color:var(--ink)}
+  .sub{font-size:12px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--pink-d);margin:14px 0 6px}
+  .opt{position:relative;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fff}
+  .opt.best{border-color:var(--pink)}
+  .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.5px;padding:3px 9px;border-radius:99px;background:var(--pink-l);color:var(--pink-d);margin-bottom:8px}
+  .opt.best .tag{background:var(--pink);color:#fff}
+  .opt pre{margin:0;white-space:pre-wrap;font-family:-apple-system, "SF Pro Display", "SF Pro Text", BlinkMacSystemFont, system-ui, sans-serif;font-size:15px;font-weight:600;padding-right:64px}
+  .copy{position:absolute;top:10px;right:10px;border:0;background:var(--pink-l);color:var(--pink-d);font:inherit;font-size:12px;font-weight:700;padding:6px 10px;border-radius:8px;cursor:pointer}
+  .copy:hover{background:var(--pink-m)}
+  .note{font-size:13px;color:var(--muted);margin:6px 0 0}
+  .dl{display:inline-block;margin:4px 6px 8px 0;background:var(--pink);color:#fff!important;text-decoration:none;font-weight:700;font-size:14px;padding:10px 16px;border-radius:10px}
+  .vq{background:#fff;border:1px solid var(--pink-m);border-radius:12px;padding:12px 14px;margin:8px 0}
+  .vq ol{margin:0;padding-left:20px;font-size:14px;font-weight:600}
+  .vq li{margin:5px 0}
+  .secnav{display:flex;gap:10px;justify-content:space-between;margin-top:26px;flex-wrap:wrap}
+  .secnav button{all:unset;cursor:pointer;box-sizing:border-box;border:1px solid var(--pink);border-radius:12px;padding:12px 16px;font-weight:700;font-size:14px;color:var(--pink-d);background:#fff}
+  .secnav button.next{background:var(--pink);color:#fff;margin-left:auto}
+  .check{display:flex;gap:10px;align-items:flex-start;font-size:15px;font-weight:600;margin:6px 0}
+  .check input{margin:4px 0 0;width:18px;height:18px;flex:0 0 18px;accent-color:var(--pink)}
+  .check span{flex:1;min-width:0;overflow-wrap:anywhere}
+  .fld{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;background:#fff}
+  .fld b{display:block;font-size:14px;margin-bottom:4px}
+  .fld span{font-size:14px;color:var(--ink);font-weight:600}
+  .fld .q{font-size:13px;color:var(--muted);font-weight:500;margin-top:4px}
+  textarea{width:100%;min-height:70px;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:6px 0 4px;resize:vertical;color:var(--ink);background:#fff}
+  textarea:focus{outline:2px solid var(--pink-l);border-color:var(--pink)}
+  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:40px}
+  html:not(.js) .step .body{display:block}
+  html:not(.js) .step{margin-bottom:12px}
+  @media(max-width:560px){.hero h1{font-size:28px}.step .body{margin-left:0}.sechead h2{font-size:21px}.bign{font-size:20px}}
+
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .tbin{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+  .tbin img{width:34px;height:34px;object-fit:contain;flex:none}
+  .tbm{flex:1;min-width:0}
+  .tbt{display:flex;align-items:baseline;gap:8px;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tbt b{font-size:17px;color:var(--pink-d);font-weight:800}
+  .topbar .bar{max-width:none;margin:6px 0 0;height:7px}
+  .topbar small{display:block;font-size:11px;color:var(--muted);margin-top:4px;font-weight:600}
+  .hlogo{display:block;width:min(220px,60%);height:auto;margin:0 auto 18px}
+  #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#111;color:#fff;padding:12px 18px;border-radius:99px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.35s;z-index:60;max-width:calc(100% - 32px);text-align:center}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+  .sec.complete .sechead .sc{color:var(--pink-d);font-weight:800}
+  .sec.complete .sechead h2 .bign{animation:pop .5s ease}
+  @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+
+  .ghead{flex-wrap:wrap}.gp{display:flex;align-items:center;gap:10px;margin-top:10px;flex-basis:100%;width:100%;border:0!important;padding:0!important}.gp .bar{flex:1;height:8px;margin:0;max-width:none;background:rgba(255,255,255,.35);border:0}.gp .bar i{background:#fff}.gp em{font-style:normal;font-size:12px;font-weight:700;color:#fff;white-space:nowrap;opacity:1}
+  .why{font-size:13.5px;background:var(--pink-l);border-radius:10px;padding:9px 12px;margin:8px 0;color:var(--ink)}
+  .why b{color:var(--pink-d)}
+  .cnt{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-top:6px}
+
+  .mark{width:38px;height:38px;border-radius:50%;background:var(--pink-l);border:1px solid var(--pink-m);display:grid;place-content:center;font-weight:800;font-size:13px;color:var(--pink-d);flex:none;letter-spacing:.5px}
+  .wordmark{font-size:30px;letter-spacing:8px;font-weight:600;color:var(--pink-d);margin-bottom:14px}
+  .phase{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0;background:#fff}
+  .phase b{color:var(--pink-d)}
+  .data{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+  .data div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+  .data b{display:block;font-size:22px;color:var(--pink-d);letter-spacing:-.5px}
+  .data span{font-size:12.5px;color:var(--muted);font-weight:600}
+  .obj{font-size:13.5px;border-left:3px solid var(--pink);padding:6px 10px;margin:8px 0;background:#fff;color:var(--ink)}
+  .obj b{color:var(--pink-d)}
+  .story{font-size:14px;margin:4px 0;padding-left:4px}
+  table.f{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0}
+  table.f td,table.f th{border:1px solid var(--line);padding:8px;vertical-align:top;text-align:left}
+  table.f th{background:var(--pink-l);color:var(--pink-d)}
+  .opt:not(:has(.copy)) pre{padding-right:0}
+  .ans{font-size:13.5px;background:#fff;border:1px dashed var(--pink-m);border-radius:10px;padding:9px 12px;margin:10px 0;color:var(--ink)}
+.nww{margin:4px 0 12px;border:1px solid var(--line);border-radius:12px;overflow:hidden}.nww>div{margin:0;border-radius:0;padding:9px 12px;font-size:13.5px;line-height:1.5;color:var(--ink)}.nww>div+div{border-top:1px solid var(--line)}.nww b.nl{display:block;font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;margin-bottom:2px}.nw-nu{background:#F7F5F2}.nw-nu b.nl{color:var(--muted)}.nw-why{background:#FBF0EA}.nw-why b.nl{color:#9A4B32}.nw-new{background:var(--pink-l)}.nw-new b.nl{color:var(--pink-d)}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="tbin"><div class="mark">G</div><div class="tbm"><div class="tbt"><b id="pct">0%</b><span id="msg"></span></div><div class="bar"><i id="bar"></i></div><small id="count"></small></div></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="home">
+  <header class="hero">
+    <div class="wordmark">THE GLOW ROOM</div>
+    <div class="k">Gemaakt voor jou door AS Media</div>
+    <h1>Jouw stappenplan, Anisa</h1>
+    <p>Van audit tot lancering van 6D, in 3 fases.</p>
+  </header>
+  <div class="wrap">
+    <div class="info">
+      <h3>Welkom, Anisa</h3>
+      <p>Dit is je plan voor de lancering van 6D. Het komt rechtstreeks uit jouw documenten, je cijfers en onze audit. Begin bij <b>01 Lees dit eerst</b>: daar staat waar alles vandaan komt en waarom we het zo doen.</p>
+      <p><b>Fase 1 · Jouw input</b> · lezen, antwoorden en goedkeuren, tegen <b>woensdag 2/12</b>.</p>
+      <p><b>Fase 2 · Wij zetten alles klaar</b> · je profiel, consultpagina, DM-teksten en reviews, voor <b>maandag 7/12</b>.</p>
+      <p><b>Fase 3 · Content pushen</b> · vanaf de filmdag van <b>dinsdag 8/12</b>.</p>
+      <p style="margin-top:10px"><b>Zo werkt het:</b> kies een sectie, open een blok, lees het en vink het af. Tik op <b>Kopieer</b> om een tekst te kopiëren. Bij een vraag antwoord je met een <b>voice note</b> in onze WhatsApp-groep, of met tekst, wat jij het liefst doet.</p>
+    </div>
+    <div id="groups"></div>
+  </div>
+</div>
+
+<div class="wrap" id="secs">
+<section class="sec" id="a1" data-n="01" data-t="Lees dit eerst" data-g="Fase 1 · Jouw input" data-sub="Waar dit plan vandaan komt en hoe we werken">
+  <div class="sechead">
+    <button class="back" type="button">← Alle secties</button>
+    <div class="sk">Fase 1 · Jouw input</div>
+    <h2><span class="bign">01</span>Lees dit eerst</h2>
+    <p class="secsub">Waar dit plan vandaan komt en hoe we werken</p>
+    <div class="bar small"><i></i></div><small class="sc"></small>
+  </div>
+  <div class="step" data-id="a-order">
+    <div class="head"><input type="checkbox" aria-label="Klaar"><div class="ht"><span class="sn">01.1</span><h3>Je eerste stappen, in deze volgorde</h3><p>Eerst jouw input, dan regelen wij de rest</p></div><span class="chev">›</span></div>
+    <div class="body">
+<div class="vq"><ol><li><b>Lees dit plan</b> · sectie 01. <i>Waarom:</i> dan weet je wat we doen en waarom.</li><li><b>Beantwoord je vragen en geef je toestemmingen</b> · sectie 02. Spreek ze in met een voice note in onze WhatsApp-groep, of typ ze, wat jij het liefst doet. <i>Waarom:</i> een paar dingen kunnen we niet zelf beslissen, zoals wie reist en welke voorwaarden gelden.</li><li><b>Keur onze teksten goed</b> · secties 03 tot 11. Bij elke tekst staan opties, optie 1 is onze aanrader. <i>Waarom:</i> niets gaat online zonder jouw akkoord.</li><li><b>Wij zetten alles klaar</b> · je profiel, je consultpagina, je DM-teksten en je reviews, vóór maandag 7/12.</li><li><b>Filmdag dinsdag 8/12</b> · sectie 13. Vanaf dan pushen we content, sectie 12.</li></ol></div><p class="note"><b>Het verschil met een gewoon stappenplan:</b> jij hoeft je profiel niet zelf op te zetten. Wij regelen het. Jij geeft input, keurt goed en filmt.</p><label class="check"><input type="checkbox"><span>Gelezen</span></label>
+    </div>
+  </div>
+  <div class="step" data-id="a-fix">
+    <div class="head"><input type="checkbox" aria-label="Klaar"><div class="ht"><span class="sn">01.2</span><h3>Wat we uit je audit oplossen</h3><p>Elke fix, en waar hij staat</p></div><span class="chev">›</span></div>
+    <div class="body">
+<p class="note">Je audit bekeek 103 punten. 93 daarvan kunnen beter, en ze komen allemaal terug in dit plan. Dit zijn de belangrijkste, en waar ze worden opgelost:</p><table class="f"><tr><th>Wat er nu misloopt</th><th>Waar het wordt opgelost</th></tr><tr><td>Niemand ziet dat je 6D doet: je profiel en je site lezen als een webshop</td><td>03 · Je boodschap · 04 · Je profiel · 08 · Consultpagina</td></tr><tr><td>Je naam zegt 'Invisible', je bio 'undetectable', je site '3-5 years of longevity': claims die je zelf niet wil maken</td><td>04 · Je profiel · 08 · Website · 15 · Je regels</td></tr><tr><td>Je bio zegt niet voor wie, welk resultaat, en wat de volgende stap is</td><td>04 · Bio</td></tr><tr><td>Je link gaat naar de homepage van je shop</td><td>04 · Link in bio · 08 · Consultpagina</td></tr><tr><td>Geen vastgezette posts</td><td>05 · 3 vastgezette posts</td></tr><tr><td>Je highlights zijn productcategorieën (TPS., WGS., CLP-INS.) in plaats van een pad, en je FAQ is verouderd</td><td>06 · Highlights</td></tr><tr><td>Alles hangt aan Instagram, een Google-profiel is niet bekend</td><td>11 · Google en andere platformen</td></tr><tr><td>Geen trefwoord, geen DM-pad, een verouderd WhatsApp-welkomstbericht</td><td>07 · Trefwoord en DM</td></tr><tr><td>Elke 6D-vraag komt in je DM terecht, er is niets dat het uitlegt</td><td>08 · Je 6D-gids</td></tr><tr><td>Nog geen 6D-bewijs, en een paar toestemmingen staan open</td><td>02 · Toestemming · 09 · Reviews · 13 · Filmdag</td></tr><tr><td>0 reels in 30 dagen, terwijl collabs je beste bereik ooit gaven</td><td>12 · Content pushen · 13 · Filmdag</td></tr><tr><td>Je content toont producten, niet jou en niet hoe 6D werkt</td><td>10 · Personal brand · 12 · Content</td></tr><tr><td>Niets wordt bijgehouden, wie niet meer antwoordt hoort niets meer</td><td>07 · Opvolgen en bijhouden</td></tr><tr><td>Je publiek zit vooral in de Randstad, je salon in Limburg</td><td>02 · Je vragen</td></tr><tr><td>Aanbetaling en annulering verschillen tussen je documenten, garantie nog niet juridisch getoetst</td><td>02 · Je vragen · 15 · Je regels</td></tr><tr><td>Webshop en salon door elkaar op één profiel</td><td>03 · Je boodschap · 06 · Highlights RAW HAIR en ORDER</td></tr><tr><td>Je site belooft 'Ethically sourced' en kortingen in de nieuwsbrief die je niet geeft</td><td>08 · Website · 15 · Je regels</td></tr><tr><td>TikTok krijgt soms dezelfde video's, zonder link in bio</td><td>11 · Waarom andere platformen later komen</td></tr><tr><td>Je doet alles alleen, posten lukt niet altijd</td><td>12 · Een haalbaar ritme · 13 · Filmdag · 14 · Optie editing</td></tr></table><div class="why"><b>Waarom deze volgorde:</b> eerst maken we je profiel en je pad naar een consult klaar. Pas daarna sturen we meer mensen naar je profiel. Meer bereik naar een profiel dat niet uitlegt wat je doet, levert geen consults op.</div><label class="check"><input type="checkbox"><span>Gelezen</span></label>
+    </div>
+  </div>
+  <div class="step" data-id="a-ctx">
+    <div class="head"><input type="checkbox" aria-label="Klaar"><div class="ht"><span class="sn">01.3</span><h3>Waar dit plan vandaan komt</h3><p>Jouw 5 documenten, je cijfers en onze audit</p></div><span class="chev">›</span></div>
+    <div class="body">
+<p class="note">Dit plan is gemaakt op basis van wat jij ons gaf: je <b>5 documenten</b> (je klant, je avatar Sophia, hoe klanten je vinden, je aanbod en Jouw Verhaal) en je <b>Instagram-cijfers</b> van 25/11. Daar maakten we eerst een <b>audit</b> van: wat werkt, en waar het lekt. Dit stappenplan is wat er uit die audit komt, in de juiste volgorde.</p><p class="note">Wat we van jou leerden, in 5 zinnen:</p><div class="vq"><ol><li>Je ideale klant is een vrouw met <b>fijn of textured hair</b>, die al eens teleurgesteld werd door zichtbare extensions en haar <b>eigen haar wil behouden</b>. Ze kiest kwaliteit boven de laagste prijs.</li><li>Ze kent extensions, maar <b>6D waarschijnlijk nog niet</b>. Dus eerst uitleggen, dan pas vragen.</li><li>Je sterkste punten: <b>dezelfde prijs voor elke textuur</b>, raw Vietnamese hair dat naar verwachting <b>2 tot 5 jaar</b> herbruikbaar is, blenden <b>zonder je eigen haar uit te dunnen</b>, en research sinds 2018.</li><li>Je publiek zit vooral in de <b>Randstad</b> (Rotterdam 21,1%), niet in Limburg. Daarom vragen we je wie naar wie reist.</li><li>Je eigen regel: <b>tonen, niet beloven</b>. Geen 'onzichtbaar', geen 'zonder schade', geen gegarandeerde levensduur.</li></ol></div><label class="check"><input type="checkbox"><span>Gelezen</span></label>
+    </div>
+  </div>
+  <div class="step" data-id="a-data">
+    <div class="head"><input type="checkbox" aria-label="Klaar"><div class="ht"><span class="sn">01.4</span><h3>Wat we in je cijfers zagen</h3><p>De reden waarom we zo werken</p></div><span class="chev">›</span></div>
+    <div class="body">
+<div class="data"><div><b>949</b><span>volgers op 28/11</span></div><div><b>0</b><span>reels in 30 dagen (25/10 tot 24/11)</span></div><div><b>805</b><span>weergaven en 0 comments in die 30 dagen</span></div><div><b>44.433</b><span>weergaven op je collab met een bruid</span></div><div><b>4.620</b><span>op je eigen hook "3-5 jaar met volle punten"</span></div><div><b>87,4%</b><span>vrouwen · 82,5% tussen 25 en 44</span></div></div><div class="why"><b>Wat dit betekent:</b> je publiek klopt: vrouwen van 25 tot 44, precies Sophia. Maar er komt bijna niets bij, omdat je zelden post en niets naar een consult leidt. En: als je samenwerkt met een klant of partner (collab), kijken 3 tot 10 keer meer mensen. Daarom bouwen we elke video rond een echte klant, en nodigen we die klant uit als collab.</div><label class="check"><input type="checkbox"><span>Gelezen</span></label>
+    </div>
+  </div>
+  <div class="step" data-id="a-how">
+    <div class="head"><input type="checkbox" aria-label="Klaar"><div class="ht"><span class="sn">01.5</span><h3>Hoe we samenwerken: 3 fases</h3><p>Jouw input, wij zetten klaar, dan content</p></div><span class="chev">›</span></div>
+    <div class="body">
+<div class="phase"><b>Fase 1 · Jouw input</b> (nu, tegen woensdag 2/12)<br>Je leest dit plan, beantwoordt de vragen in sectie 02, geeft je toestemmingen en keurt onze teksten goed. Een voice note in de groep is genoeg.</div><div class="phase"><b>Fase 2 · Wij zetten alles klaar</b> (voor maandag 7/12)<br>Wij regelen je naam, bio, link, vastgezette posts, highlights, consultpagina, 6D-gids, DM-teksten, je reviewpagina, je Google-profiel en de start van je persoonlijke account @nis.toko. Bij elk blok lees je eerst wat je nu hebt, waarom dat niet werkt, en wat we nu doen. Daarna staat wat wij doen en wat we van jou nodig hebben.</div><div class="phase"><b>Fase 3 · Content pushen</b> (vanaf dinsdag 8/12)<br>Op 8 december komt je eerste echte 6D-klant. Die dag filmen we ongeveer 12 reels, genoeg tot je tweede filmdag op woensdag 30 december. We starten met minstens 3 reels per week en bouwen op naar 5, zoals in je contentbord. Elke klant wordt een nieuw stuk bewijs.</div><p class="note"><b>Zo werkt deze pagina:</b> kies een sectie, open een blok, lees het en vink het af. Tik op <b>Kopieer</b> om een tekst te kopiëren. Bij de meeste teksten staan opties, optie 1 is onze aanrader. Liever je eigen versie? Prima, zorg dan dat de punten die erbij staan erin zitten. Je profielteksten zijn in het Engels, omdat je in het Engels post.</p><label class="check"><input type="checkbox"><span>Gelezen</span></label>
+    </div>
+  </div>
+  <div class="secnav"></div>
+</section>
+
+<section class="sec" id="a2" data-n="02" data-t="Je vragen en akkoorden" data-g="Fase 1 · Jouw input" data-sub="Vragen, toestemming en materiaal · voice note is genoeg">
+  <div class="sechead">
+    <button class="back" type="button">← Alle secties</button>
+    <div class="sk">Fase 1 · Jouw input</div>
+    <h2><span class="bign">02</span>Je vragen en akkoorden</h2>
+    <p class="secsub">Vragen, toestemming en materiaal · voice note is genoeg</p>
+    <div class="bar small"><i></i></div><small class="sc"></small>
+  </div>
+  <div class="step" data-id="q-open">
+    <div class="head"><input type="checkbox" aria-label="Klaar"><div class="ht"><span class="sn">02.1</span><h3>Je vragen</h3><p>Hier kunnen wij niet zelf over beslissen</p></div><span class="chev">›</span></div>
+    <div class="body">
+<p class="note">Antwoord met een voice note in onze groep, of typ het. Kort mag.</p><label class="check"><input type="checkbox"><span><b>Wie reist?</b> Komt de klant naar Limburg, of ga jij naar de klant? Je publiek zit vooral in Rotterdam, Amsterdam en Den Haag, en in je aanbod staat 'geen behandeling op locatie'. Dit bepaalt wat we in je video's en op je consultpagina zeggen.</span></label><label class="check"><input type="checkbox"><span><b>Aanbetaling en annulering:</b> in je Acquisition-document staat een percentage en 72 uur om te verzetten. In je Offer-document staat €300 aanbetaling en 50% bij annulering binnen 72 uur. Welke regel geldt?</span></label><label class="check"><input type="checkbox"><span><b>Garantie:</b> de 30 dagen plaatsingsgarantie en 90 dagen productgarantie zijn nog niet juridisch getoetst. Tot ze rond zijn, vermelden we ze nergens. Laat je weten wanneer ze getoetst zijn?</span></label><label class="check"><input type="checkbox"><span><b>Hoe zetten we je profiel live?</b> Geef je ons tijdelijk toegang, of plak jij de teksten zelf na je akkoord? Zelfde vraag voor je website theglowroom.nl.</span></label><label class="check"><input type="checkbox"><span><b>Microlinks:</b> je highlight MCRLNKS. bestaat nog, maar je biedt geen microlink-plaatsingen meer aan. Verkoop je microlink-haar nog in de shop?</span></label><label class="check"><input type="checkbox"><span><b>Je eigen verhaal met extensions:</b> in Jouw Verhaal schreef je dat we je persoonlijke ervaringen met extensions mogen noemen. Wat is er gebeurd? Dat wordt een van je sterkste video's.</span></label><label class="check"><input type="checkbox"><span><b>Google:</b> heb je een Google-bedrijfsprofiel voor The Glow Room? Zo ja, op welk e-mailadres?</span></label><label class="check"><input type="checkbox"><span><b>Talen:</b> in welke talen help je klanten? Die zetten we in één zin in je Google-beschrijving, en nergens anders.</span></label><label class="check"><input type="checkbox"><span><b>Reviewpagina:</b> heb je de link al naar klanten gestuurd, en is er al iets binnengekomen?</span></label><div class="why"><b>Waarom:</b> met je antwoorden schrijven wij je consultpagina, je highlights en je video's. Wat jij niet beslist, laten we open in plaats van iets te verzinnen.</div>
+    </div>
+  </div>
+  <div class="step" data-id="q-perm">
+    <div class="head"><input type="checkbox" aria-label="Klaar"><div class="ht"><span class="sn">02.2</span><h3>Je toestemmingen</h3><p>Zonder toestemming tonen we niets</p></div><span class="chev">›</span></div>
+    <div class="body">
+<label class="check"><input type="checkbox"><span><b>Klant van 8 december:</b> vraag haar vooraf schriftelijk (WhatsApp is goed) of ze gefilmd mag worden, of haar gezicht in beeld mag, of ze een korte review op camera wil geven, en of je haar als collab mag uitnodigen bij het posten.</span></label><div class="opt"><span class="tag">Bericht aan je klant · in het Engels, pas het gerust aan</span><pre>Hi! Before your appointment on the 8th: would you be okay with me filming parts of it for my Instagram? Please let me know:
+1. Can I film your hair before and after?
+2. Can your face be in the video, or hair only?
+3. Would you say a few words about your experience on camera?
+4. Can I tag you as a collaborator when I post?
+Any answer is fine, I&#x27;ll only use what you say yes to.</pre><button class="copy" type="button">Kopieer</button></div><label class="check"><input type="checkbox"><span><b>Quote op je site:</b> 'SOFIA R. - Netherlands'. Van wie komt die, en mag hij blijven staan?</span></label><label class="check"><input type="checkbox"><span><b>Oudere beelden:</b> mogen de foto's en video's van je Hair Botox-klant en van de bruid gebruikt worden? Zo ja, laat het ons weten (en wie we bij de bruid mogen taggen).</span></label><p class="note">De drie klantberichten uit je Offer-document mochten al gebruikt worden. Die gebruiken we in je highlight RESULTS.</p><div class="why"><b>Waarom:</b> zonder schriftelijk akkoord tonen we niemand. Met akkoord wordt je eerste 6D-klant je sterkste bewijs, en je collab-partner bij het posten.</div>
+    </div>
+  </div>
+  <div class="step" data-id="q-mat">
+    <div class="head"><input type="checkbox" aria-label="Klaar"><div class="ht"><span class="sn">02.3</span><h3>Materiaal dat je stuurt</h3><p>In onze WhatsApp-groep</p></div><span class="chev">›</span></div>
+    <div class="body">
+<label class="check"><input type="checkbox"><span>Een duidelijke foto van jezelf (portret, daglicht) of je logo, voor je profielfoto. We bekijken samen wat het best werkt.</span></label><label class="check"><input type="checkbox"><span>Je merkkleur (of een foto van je verpakking), voor de captions en de covers van je highlights.</span></label><label class="check"><input type="checkbox"><span>Screenshots van reviews en berichten die je al hebt, voor je highlight RESULTS.</span></label><label class="check"><input type="checkbox"><span>Een paar foto's van je raw hair en je bundels, voor je highlight SHOP.</span></label><div class="why"><b>Waarom:</b> met jouw beelden maken wij je covers, je highlights en je consultpagina. Zonder beelden blijft het tekst.</div>
+    </div>
+  </div>
+  <div class="step" data-id="q-check">
+    <div class="head"><input type="checkbox" aria-label="Klaar"><div class="ht"><span class="sn">02.4</span><h3>Klopt alles?</h3><p>De feiten die we gebruiken · jij bent de specialist</p></div><span class="chev">›</span></div>
+    <div class="body">
+<p class="note">Deze feiten haalden we uit je documenten. We gebruiken ze op je consultpagina, in je highlights en in je 6D-gids. Klopt er iets niet meer, zeg het, dan passen we het overal aan.</p><table class="f"><tr><th>Wat</th><th>Wat wij noteerden</th></tr><tr><td>Prijzen 6D</td><td>100 g: €575 (16-18 inch) · €625 (20-24 inch) · 200 g: €775 · €825 · 300 g: €1.075 · €1.125 · zelfde prijs voor elke textuur</td></tr><tr><td>Hair Botox (alleen bij plaatsing of herplaatsing)</td><td>€250 · €265 · €280 · Plus: €270 · €285 · €300</td></tr><tr><td>Consult</td><td>20 minuten, €20, verrekend met je behandeling</td></tr><tr><td>Duur afspraak</td><td>Gemiddeld 3 uur, met Hair Botox gemiddeld 5 uur</td></tr><tr><td>Hoe lang je ze draagt</td><td>Indicatief 3 tot 6 maanden, onderhoud rond week 8-12 en 16-20</td></tr><tr><td>Hoe lang het haar meegaat</td><td>Naar verwachting 2 tot 5 jaar, afhankelijk van verzorging en conditie</td></tr><tr><td>Research</td><td>Je onderzoekt haar en leveranciers sinds 2018</td></tr><tr><td>Reactietijd</td><td>1 tot 2 werkdagen</td></tr><tr><td>Waar</td><td>Salon in Limburg (geen plaatsnaam), voor Nederland, België en Duitsland · webshop wereldwijd, gratis verzending binnen de EU</td></tr><tr><td>Capaciteit</td><td>3 salondagen per week</td></tr><tr><td>Webshop retour</td><td>14 dagen, gratis retour en omruilen, als het haar niet gedragen of aangepast is</td></tr></table><label class="check"><input type="checkbox"><span>Alles gecheckt, of mijn correcties doorgestuurd</span></label><label class="check"><input type="checkbox"><span><b>Jaren ervaring:</b> hoeveel jaar plaats je zelf al extensions? Sinds 2018 onderzoek je haar en leveranciers, maar dat is iets anders dan plaatsen. Pas als jij het getal bevestigt, zetten we het in je bio's.</span></label><label class="check"><input type="checkbox"><span>Hoe vindt een klant je salon? Krijgt ze het adres pas na de aanbetaling?</span></label><div class="why"><b>Waarom:</b> wij schrijven de teksten, maar alleen jij weet of elk cijfer en elk vakwoord 100% klopt. Fouten in prijzen kosten vertrouwen.</div>
+    </div>
+  </div>
+  <div class="step" data-id="q-choice">
+    <div class="head"><input type="checkbox" aria-label="Klaar"><div class="ht"><span class="sn">02.5</span><h3>Je keuzes op een rij</h3><p>Jij beslist, wij voeren uit</p></div><span class="chev">›</span></div>
+    <div class="body">
+<p class="note">Bij de meeste teksten in dit plan kies jij. Hier staan al je keuzes op één plek, zodat je niets vergeet:</p><label class="check"><input type="checkbox"><span>Je zin · 03.1</span></label><label class="check"><input type="checkbox"><span>Salon eerst, shop als tweede deur · 03.2</span></label><label class="check"><input type="checkbox"><span>Je @naam · 04.1</span></label><label class="check"><input type="checkbox"><span>Je naam · 04.2</span></label><label class="check"><input type="checkbox"><span>Je bio · 04.3</span></label><label class="check"><input type="checkbox"><span>Je profielfoto · 04.6</span></label><label class="check"><input type="checkbox"><span>Je 3 vastgezette posts · 05</span></label><label class="check"><input type="checkbox"><span>Je 9 highlights · 06</span></label><label class="check"><input type="checkbox"><span>Je trefwoorden en DM-teksten · 07</span></label><label class="check"><input type="checkbox"><span>Je naam en bio op @nis.toko · 10</span></label><label class="check"><input type="checkbox"><span>Zelf editen of de editing-intake · 14</span></label><div class="why"><b>Waarom:</b> jij betaalt, jij kiest. Optie 1 is telkens onze aanrader, maar je eigen versie mag altijd, zolang de punten die erbij staan erin zitten.</div>
+    </div>
+  </div>
+  <div class="secnav"></div>
+</section>
+
+<section class="sec" id="s1" data-n="03" data-t="Je boodschap" data-g="Fase 2 · Wij zetten alles klaar" data-sub="Eén zin, overal dezelfde">
+  <div class="sechead">
+    <button class="back" type="button">← Alle secties</button>
+    <div class="sk">Fase 2 · Wij zetten alles klaar</div>
+    <h2><span class="bign">03</span>Je boodschap</h2>
+    <p class="secsub">Eén zin, overal dezelfde</p>
+    <div class="bar small"><i></i></div><small class="sc"></small>
+  </div>
+  <div class="step" data-id="m-line">
+    <div class="head"><input type="checkbox" aria-label="Klaar"><div class="ht"><span class="sn">03.1</span><h3>Je zin</h3><p>Wat je doet, voor wie, en hoe je het zegt</p></div><span class="chev">›</span></div>
+    <div class="body">
+<div class="nww"><div class="nw-nu"><b class="nl">Wat je nu hebt</b>Elke plek zegt iets anders. Je naam: 'Invisible Hair Extensions'. Je bio: 'Natural, undetectable and lightweight installs'. Je site: 'Unlock the secret to long lasting luxurious hair'. Nergens staat 6D.</div><div class="nw-why why"><b class="nl">Waarom dat niet werkt</b>Sophia kent extensions, maar 6D nog niet. Leest ze op drie plekken drie verschillende dingen, dan onthoudt ze niets. En 'invisible' en 'undetectable' gelooft ze niet meer: ze werd al teleurgesteld door zichtbare overgangen. Je eigen Offer-document sluit die woorden ook uit.</div><div class="nw-new"><b class="nl">Wat we nu doen en waarom het beter werkt</b>We leggen één zin vast, uit je eigen Offer-document: wat je doet, voor wie, en wat jij anders doet. Die zin komt overal terug: op je consultpagina, in je 6D-gids, op Google en in je bio. Zo herkent ze je meteen, en belooft niemand iets wat je niet wil beloven.</div></div><table class="f"><tr><th></th><th></th></tr><tr><td><b>Wat je doet</b></td><td>6D-extensions met raw Vietnamese hair, geplaatst en geblend zonder je eigen haar uit te dunnen</td></tr><tr><td><b>Voor wie</b></td><td>Vrouwen met fijn of textured hair die lengte en volume willen, en hun eigen haar willen behouden</td></tr><tr><td><b>Hoe je het zegt</b></td><td>Rustig, eerlijk, vakkundig. Tonen, niet beloven. Je eigen lijn mag: <i>Less effort. More confidence. No compromise.</i></td></tr></table><div class="sub">Je zin, overal dezelfde (consultpagina, website, Google)</div><div class="opt best"><span class="tag">Optie 1 · onze aanrader</span><pre>6D extensions for fine and textured hair, blended without thinning your own hair.</pre><span class="cnt">81/90 tekens</span><button class="copy" type="button">Kopieer</button></div><div class="opt"><span class="tag">Optie 2</span><pre>Length and volume with 6D. Same price for every texture.</pre><span class="cnt">56/90 tekens</span><button class="copy" type="button">Kopieer</button></div><div class="opt"><span class="tag">Optie 3</span><pre>6D raw hair extensions, matched to your texture and reusable.</pre><span class="cnt">61/90 tekens</span><button class="copy" type="button">Kopieer</button></div><p class="note"><b>Liever je eigen versie?</b> Zorg dat deze 3 dingen erin staan: 6D · voor fijn en textured hair · iets wat jij anders doet (zelfde prijs, niet uitdunnen, herbruikbaar)</p><div class="phase"><b>Wat wij doen</b><br>We zetten je zin op je consultpagina, in je 6D-gids, op Google en (als je dat wil) op je website. In je bio zit hij al verwerkt.</div><div class="sub">Wat we van jou nodig hebben</div><label class="check"><input type="checkbox"><span>Kies je zin (of zeg welke optie)</span></label>
+    </div>
+  </div>
+  <div class="step" data-id="m-doors">
+    <div class="head"><input type="checkbox" aria-label="Klaar"><div class="ht"><span class="sn">03.2</span><h3>Salon eerst, shop als tweede deur</h3><p>Eén profiel, twee deuren</p></div><span class="chev">›</span></div>
+    <div class="body">
+<div class="nww"><div class="nw-nu"><b class="nl">Wat je nu hebt</b>Je profiel leest als een webshop: highlights TPS., WGS., CLP-INS., BNDLS. en RAW, een link naar je shop, en in je bio 'Worldwide Shipping • Free EU'. Je site toont bundels vanaf €130. Nergens staat dat je ook plaatst.</div><div class="nw-why why"><b class="nl">Waarom dat niet werkt</b>Een vrouw die over 6D twijfelt, landt tussen tapes en clip-ins en weet niet dat jij 6D plaatst. Een plaatsing vanaf €575 is je belangrijkste dienst, maar nu is hij onvindbaar.</div><div class="nw-new"><b class="nl">Wat we nu doen en waarom het beter werkt</b>6D wordt de hoofdboodschap, de shop blijft als tweede deur. Elke deur heeft zijn eigen trefwoord, zodat je meteen weet wat iemand wil:</div></div><table class="f"><tr><th>Deur</th><th>Waar</th><th>Trefwoord</th></tr><tr><td><b>1 · 6D-salon</b> (de hoofdboodschap)</td><td>Naam, bio, link, vastgezette posts, highlights START HERE tot FAQ</td><td>Comment <b>6D</b></td></tr><tr><td><b>2 · Raw hair shop</b></td><td>Highlights RAW HAIR en ORDER, en een kleine link onderaan je consultpagina</td><td>Comment <b>RAW</b></td></tr></table><div class="sub">Wat we van jou nodig hebben</div><label class="check"><input type="checkbox"><span>Akkoord dat 6D de hoofdboodschap wordt, en de shop de tweede deur</span></label>
+    </div>
+  </div>
+  <div class="secnav"></div>
+</section>
+
+<section class="sec" id="s2" data-n="04" data-t="Je Instagram-profiel" data-g="Fase 2 · Wij zetten alles klaar" data-sub="@theglowroom.nl · naam, bio, link, foto">
+  <div class="sechead">
+    <button class="back" type="button">← Alle secties</button>
+    <div class="sk">Fase 2 · Wij zetten alles klaar</div>
+    <h2><span class="bign">04</span>Je Instagram-profiel</h2>
+    <p class="secsub">@theglowroom.nl · naam, bio, link, foto</p>
+    <div class="bar small"><i></i></div><small class="sc"></small>
+  </div>
+  <div class="step" data-id="p-handle">
+    <div class="head"><input type="checkbox" aria-label="Klaar"><div class="ht"><span class="sn">04.1</span><h3>Je @naam</h3><p>Zonder landcode, als hij vrij is</p></div><span class="chev">›</span></div>
+    <div class="body">
+<div class="nww"><div class="nw-nu"><b class="nl">Wat je nu hebt</b><b>@theglowroom.nl</b>. Gelijk aan je website, dat is een voordeel.</div><div class="nw-why why"><b class="nl">Waarom dat niet werkt</b>.nl is een landcode. Je salon werkt voor Nederland, België en Duitsland, en je shop verzendt wereldwijd. Een landcode maakt je kleiner dan je bent, en wie je naam typt, vergeet de .nl makkelijk.</div><div class="nw-new"><b class="nl">Wat we nu doen en waarom het beter werkt</b>We proberen eerst de kale naam, dan .co, dan een woord dat zegt wat je doet. Altijd met een punt als er iets bij komt, nooit een land. Zo laten is ook mag: dan blijft je @naam gelijk aan je website, maar het is niet onze aanrader.</div></div><div class="opt best"><span class="tag">Optie 1 · onze aanrader (als hij vrij is)</span><pre>theglowroom</pre><span class="cnt">11/30 tekens</span><button class="copy" type="button">Kopieer</button></div><div class="opt"><span class="tag">Optie 2</span><pre>theglowroom.co</pre><span class="cnt">14/30 tekens</span><button class="copy" type="button">Kopieer</button></div><div class="opt"><span class="tag">Optie 3</span><pre>theglowroom.hair</pre><span class="cnt">16/30 tekens</span><button class="copy" type="button">Kopieer</button></div><p class="note"><b>Liever je eigen versie?</b> Zorg dat deze 3 dingen erin staan: The Glow Room · een punt als er iets bij komt · geen land</p><p class="note">Let op: wie zijn @naam verandert, laat de oude vrij voor iemand anders, en oude links en tags veranderen mee. We checken eerst of je keuze vrij is, en passen dan alle teksten in dit plan aan.</p><div class="phase"><b>Wat wij doen</b><br>We checken of de naam vrij is en zetten hem om na je akkoord.</div><div class="sub">Wat we van jou nodig hebben</div><label class="check"><input type="checkbox"><span>Kies optie 1, 2 of 3, of zeg dat .nl blijft</span></label>
+    </div>
+  </div>
+  <div class="step" data-id="p-name">
+    <div class="head"><input type="checkbox" aria-label="Klaar"><div class="ht"><span class="sn">04.2</span><h3>Naam</h3><p>Je voornaam en 6D</p></div><span class="chev">›</span></div>
+    <div class="body">
+<div class="nww"><div class="nw-nu"><b class="nl">Wat je nu hebt</b>'Invisible Hair Extensions | Raw Hair | Limburg, Netherlands'.</div><div class="nw-why why"><b class="nl">Waarom dat niet werkt</b>'Invisible' is een claim die je zelf uitsluit in je Offer-document. 6D staat er niet in, terwijl Sophia 6D juist op Instagram ontdekt. 'Limburg, Netherlands' neemt de helft van de ruimte in, terwijl je publiek vooral in de Randstad zit (Rotterdam 21,1%). En er staat geen persoon: mensen boeken bij een persoon.</div><div class="nw-new"><b class="nl">Wat we nu doen en waarom het beter werkt</b>Het naamveld is doorzoekbaar. The Glow Room staat al in je @naam, dus hier komen je voornaam en het zoekwoord 6D. Je regio zetten we op je consultpagina en op Google, waar mensen hem zoeken.</div></div><div class="opt best"><span class="tag">Optie 1 · onze aanrader</span><pre>Anisa | 6D Hair Extensions</pre><span class="cnt">26/30 tekens</span><button class="copy" type="button">Kopieer</button></div><div class="opt"><span class="tag">Optie 2</span><pre>Anisa | 6D &amp; Raw Hair</pre><span class="cnt">21/30 tekens</span><button class="copy" type="button">Kopieer</button></div><div class="opt"><span class="tag">Optie 3</span><pre>Anisa | 6D Extensions</pre><span class="cnt">21/30 tekens</span><button class="copy" type="button">Kopieer</button></div><p class="note"><b>Liever je eigen versie?</b> Zorg dat deze 3 dingen erin staan: je voornaam · het zoekwoord 6D · max 30 tekens, zonder 'Invisible' en zonder plaatsnaam</p><p class="note">Je kan je naam maar 2 keer in 14 dagen veranderen, dus we doen het één keer goed.</p><div class="phase"><b>Wat wij doen</b><br>We zetten je gekozen naam live, of jij plakt hem (zie je antwoord in 02).</div><div class="sub">Wat we van jou nodig hebben</div><label class="check"><input type="checkbox"><span>Kies optie 1, 2 of 3</span></label>
+    </div>
+  </div>
+  <div class="step" data-id="p-bio">
+    <div class="head"><input type="checkbox" aria-label="Klaar"><div class="ht"><span class="sn">04.3</span><h3>Bio</h3><p>Voor wie, welk resultaat, en waar ze boekt</p></div><span class="chev">›</span></div>
+    <div class="body">
+<div class="nww"><div class="nw-nu"><b class="nl">Wat je nu hebt</b>'Rebranding… Natural, undetectable and lightweight installs / Full Ends • Premium Human Hair / Worldwide Shipping • Free EU'.</div><div class="nw-why why"><b class="nl">Waarom dat niet werkt</b>Er staat niet voor wie je werkt, welk resultaat ze krijgt, of wat de volgende stap is. 'Undetectable' is een claim die je zelf niet wil maken. 'Rebranding…' laat zien dat je merk halfweg is. Salon en shop lopen door elkaar. Het resultaat: in 30 dagen 805 weergaven en 0 comments, want niemand weet wat ze moet doen.</div><div class="nw-new"><b class="nl">Wat we nu doen en waarom het beter werkt</b>Een bio die begint met wat je doet, voor wie, en eindigt met waar ze boekt. 'Same price for every texture' zegt niemand anders, en raakt precies de frustratie van Sophia: concessies moeten doen omdat haar haar textured is.</div></div><div class="opt best"><span class="tag">Optie 1 · onze aanrader</span><pre>I help women with fine &amp; textured hair get length and volume with 6D
+Same price for every texture · raw Vietnamese hair
+Book here ↓</pre><span class="cnt">131/150 tekens</span><button class="copy" type="button">Kopieer</button></div><div class="opt"><span class="tag">Optie 2</span><pre>I help women add length &amp; volume with 6D, blended without thinning their hair
+Fine &amp; textured hair · same price for every texture
+Book here ↓</pre><span class="cnt">141/150 tekens</span><button class="copy" type="button">Kopieer</button></div><div class="opt"><span class="tag">Optie 3</span><pre>I build 6D extensions for fine &amp; textured hair
+Raw Vietnamese hair, researched since 2018 · same price for every texture
+Book here ↓</pre><span class="cnt">132/150 tekens</span><button class="copy" type="button">Kopieer</button></div><p class="note"><b>Liever je eigen versie?</b> Zorg dat deze 4 dingen erin staan: begint met 'I help' of 'I build' · 6D voor fijn en textured hair · iets wat jij anders doet · de volgende stap: Book here ↓</p><p class="note"><b>Jaren ervaring:</b> onze regel is dat elke bio je jaren ervaring noemt. In je documenten staat dat je haar en leveranciers onderzoekt sinds 2018, niet hoe lang je zelf extensions plaatst. Daarom staat er nu geen getal in. Bevestig je in 02.4 hoeveel jaar je plaatst, dan zetten we het erbij (bijvoorbeeld '6 years of experience'). Een plaatsnaam zetten we er pas in als duidelijk is wie naar wie reist (02.1).</p><div class="phase"><b>Wat wij doen</b><br>We zetten je gekozen bio live.</div><div class="sub">Wat we van jou nodig hebben</div><label class="check"><input type="checkbox"><span>Kies optie 1, 2 of 3</span></label>
+    </div>
+  </div>
+  <div class="step" data-id="p-link">
+    <div class="head"><input type="checkbox" aria-label="Klaar"><div class="ht"><span class="sn">04.4</span><h3>Link in bio</h3><p>Eén link: je consult</p></div><span class="chev">›</span></div>
+    <div class="body">
+<div class="nww"><div class="nw-nu"><b class="nl">Wat je nu hebt</b>'The Glow Room and 1 more': de homepage van je shop en een WhatsApp-link.</div><div class="nw-why why"><b class="nl">Waarom dat niet werkt</b>Wie over 6D nadenkt, landt tussen bundels, zonder één woord over 6D of een consult. Twee links zijn twee keuzes, en dan klikt niemand. De WhatsApp-link opent een gesprek met een welkomstbericht dat niet meer klopt (07.2), en dan moet alles nog met de hand.</div><div class="nw-new"><b class="nl">Wat we nu doen en waarom het beter werkt</b>Eén link naar je nieuwe consultpagina (08.1), met de titel <b>Book your 6D consult</b>. Je shop staat onderaan die pagina en in je highlights RAW HAIR en ORDER. Dit is <b>voor nu</b>: komt er later een 6D-pagina op je website, dan passen we de link aan.</div></div><p class="note">Zolang de consultpagina nog niet live is, laten we je huidige link staan.</p><div class="phase"><b>Wat wij doen</b><br>We vervangen je links door één link naar je consultpagina zodra die live is.</div><div class="sub">Wat we van jou nodig hebben</div><label class="check"><input type="checkbox"><span>Akkoord met één link naar je consultpagina</span></label>
+    </div>
+  </div>
+  <div class="step" data-id="p-set">
+    <div class="head"><input type="checkbox" aria-label="Klaar"><div class="ht"><span class="sn">04.5</span><h3>Instellingen</h3><p>Veilig, en makkelijk om je te bereiken</p></div><span class="chev">›</span></div>
+    <div class="body">
+<div class="nww"><div class="nw-nu"><b class="nl">Wat je nu hebt</b>Je instellingen zien we niet op je publieke profiel. Wel weten we uit je documenten dat je DM's met de hand beantwoordt en je labels alleen in drukke periodes gebruikt.</div><div class="nw-why why"><b class="nl">Waarom dat niet werkt</b>Een aanvraag die in je berichtverzoeken blijft hangen, is een klant die je nooit ziet. En zonder tweestapsverificatie kan iemand je account overnemen: dan ben je je profiel, je volgers en je bewijs kwijt.</div><div class="nw-new"><b class="nl">Wat we nu doen en waarom het beter werkt</b>Deze instellingen zorgen dat elke klant je kan bereiken en dat je account veilig is. Waar: <b>Instagram → Profiel → ☰ → Instellingen</b></div></div><label class="check"><input type="checkbox"><span>Accounttype: <b>Bedrijf</b>, categorie <b>Hair Salon</b> (of de categorie die het dichtst bij extensions komt), categorie tonen aan</span></label><label class="check"><input type="checkbox"><span>Tweestapsverificatie aan (dit doe je zelf, het is jouw beveiliging)</span></label><label class="check"><input type="checkbox"><span>Berichten: iedereen mag je een bericht sturen, zodat geen aanvraag in je verzoeken blijft hangen</span></label><label class="check"><input type="checkbox"><span>Contactknoppen: WhatsApp en e-mail, geen adres zolang je plaatsnaam niet genoemd wordt</span></label><label class="check"><input type="checkbox"><span>Reacties en delen van je reels: aan</span></label><div class="phase"><b>Wat wij doen</b><br>We checken je instellingen samen met je en zeggen wat er moet veranderen.</div>
+    </div>
+  </div>
+  <div class="step" data-id="p-photo">
+    <div class="head"><input type="checkbox" aria-label="Klaar"><div class="ht"><span class="sn">04.6</span><h3>Profielfoto</h3><p>Jij, of je logo</p></div><span class="chev">›</span></div>
+    <div class="body">
+<div class="nww"><div class="nw-nu"><b class="nl">Wat je nu hebt</b>Je profielfoto hebben we in de audit niet kunnen beoordelen. Je persoonlijke account @nis.toko bestaat, maar is leeg.</div><div class="nw-why why"><b class="nl">Waarom dat niet werkt</b>Bij een behandeling vanaf €575 wil Sophia zien wie haar haar aanraakt. Een logo zegt niets over de persoon achter de salon.</div><div class="nw-new"><b class="nl">Wat we nu doen en waarom het beter werkt</b>Een rustig portret van jou in daglicht werkt meestal beter dan een logo, omdat mensen bij een persoon boeken. Je logo kan dan op @nis.toko als link terug, of omgekeerd: jij kiest.</div></div><div class="phase"><b>Wat wij doen</b><br>We bekijken je foto's (02.3) en doen een voorstel.</div><div class="sub">Wat we van jou nodig hebben</div><label class="check"><input type="checkbox"><span>Stuur een portret of je logo, en zeg wat je verkiest</span></label>
+    </div>
+  </div>
+  <div class="secnav"></div>
+</section>
+
+<section class="sec" id="s3" data-n="05" data-t="3 vastgezette posts" data-g="Fase 2 · Wij zetten alles klaar" data-sub="Wie je bent, hoe het werkt, en het bewijs">
+  <div class="sechead">
+    <button class="back" type="button">← Alle secties</button>
+    <div class="sk">Fase 2 · Wij zetten alles klaar</div>
+    <h2><span class="bign">05</span>3 vastgezette posts</h2>
+    <p class="secsub">Wie je bent, hoe het werkt, en het bewijs</p>
+    <div class="bar small"><i></i></div><small class="sc"></small>
+  </div>
+  <div class="step" data-id="pin-1">
+    <div class="head"><input type="checkbox" aria-label="Klaar"><div class="ht"><span class="sn">05.1</span><h3>Welke 3 posts bovenaan komen</h3><p>Van links naar rechts</p></div><span class="chev">›</span></div>
+    <div class="body">
+<div class="nww"><div class="nw-nu"><b class="nl">Wat je nu hebt</b>Geen vastgezette posts. Je post eens in de paar maanden, dus een nieuwe bezoeker ziet als eerste een post die maanden oud is.</div><div class="nw-why why"><b class="nl">Waarom dat niet werkt</b>Een nieuwe bezoeker kijkt naar de eerste 3 posts en beslist dan. Nu legt niets uit wat 6D is, voor wie het is, of dat het werkt. Daardoor lekten zelfs de kijkers van je collab met 44.433 weergaven weg.</div><div class="nw-new"><b class="nl">Wat we nu doen en waarom het beter werkt</b>Drie posts die elk één vraag beantwoorden: wie is zij, hoe gaat het, en werkt het? Dan weet ze genoeg om je trefwoord te zetten. Dezelfde 3 staan in je contentbord, met hun scripts.</div></div><table class="f"><tr><th>#</th><th>Post</th><th>Wat erin komt</th></tr><tr><td>1</td><td><b>Wie ik ben en wat The Glow Room is</b></td><td>Jij, je weg naar 6D, en voor wie je werkt. Eindigt met Comment 6D</td></tr><tr><td>2</td><td><b>Werken met mij, van A tot Z</b></td><td>De 7 stappen: bericht, consult, aanbetaling, voorbereiding, afspraak, resultaat, nazorg. Zo verdwijnt de angst voor het onbekende</td></tr><tr><td>3</td><td><b>Resultaten en reviews</b></td><td>Je bestaande klantreacties (met toestemming). Na 8 december komt je eerste 6D voor en na erbij</td></tr></table><p class="note">Je post ze in de volgorde 3, 2, 1, zodat post 1 bovenaan staat. De video 'Wat 6D is' komt als eerste gewone reel, niet als vastgezette post.</p><p class="note"><b>Tot 8 december:</b> als je toestemming geeft voor de bruid-collab (44.433 weergaven), pinnen we die tijdelijk als bewijs van je werk. We zeggen er niet bij dat het 6D is, want dat was het niet.</p><div class="phase"><b>Wat wij doen</b><br>We pinnen de 3 posts zodra ze online staan.</div><div class="sub">Wat we van jou nodig hebben</div><label class="check"><input type="checkbox"><span>Akkoord met deze 3, en laat weten of de bruid-collab tijdelijk mag</span></label>
+    </div>
+  </div>
+  <div class="secnav"></div>
+</section>
+
+<section class="sec" id="s4" data-n="06" data-t="Highlights" data-g="Fase 2 · Wij zetten alles klaar" data-sub="9 highlights als pad · elk neemt één twijfel weg">
+  <div class="sechead">
+    <button class="back" type="button">← Alle secties</button>
+    <div class="sk">Fase 2 · Wij zetten alles klaar</div>
+    <h2><span class="bign">06</span>Highlights</h2>
+    <p class="secsub">9 highlights als pad · elk neemt één twijfel weg</p>
+    <div class="bar small"><i></i></div><small class="sc"></small>
+  </div>
+  <div class="step" data-id="h-path">
+    <div class="head"><input type="checkbox" aria-label="Klaar"><div class="ht"><span class="sn">06.1</span><h3>Van productcategorieën naar een pad</h3><p>START HERE · 6D · HOW IT WORKS · RESULTS · REVIEWS · AFTERCARE · FAQ · RAW HAIR · ORDER</p></div><span class="chev">›</span></div>
+    <div class="body">
+<div class="nww"><div class="nw-nu"><b class="nl">Wat je nu hebt</b>8 highlights: Real Reviews, TPS., WGS., FAQ., MCRLNKS., CLP-INS., BNDLS. en RAW.</div><div class="nw-why why"><b class="nl">Waarom dat niet werkt</b>Het zijn vooral productcategorieën, met afkortingen die alleen jij kent. TPS., MCRLNKS. en WGS. gaan over technieken en producten die je niet meer plaatst. Je FAQ is volgens jezelf verouderd. Sophia's grootste twijfels (de prijs, schade aan haar eigen haar, wat 6D is, of het te zien is, hoe lang het meegaat) worden nergens beantwoord. Ze vraagt het niet: ze scrolt, vindt niets, en gaat weg.</div><div class="nw-new"><b class="nl">Wat we nu doen en waarom het beter werkt</b>9 highlights in de volgorde waarin ze twijfelt, zoals in je contentbord. Elke highlight neemt één twijfel weg, en de laatste story van elke highlight zegt waar ze boekt.</div></div><table class="f"><tr><th>Highlight</th><th>Type</th><th>Twijfel die het wegneemt</th><th>Wat erin komt</th></tr><tr><td><b>START HERE</b></td><td>Start here</td><td>Wie is zij?</td><td>Jij in beeld, waarom The Glow Room bestaat, waarom nu 6D en raw hair, link naar @nis.toko</td></tr><tr><td><b>6D</b></td><td>The method</td><td>Wat is 6D, en past het bij mij?</td><td>Wat 6D is in één zin, het toestel, streng per streng, voor wie het is en voor wie niet (haar korter dan kinlengte, actieve haaruitval)</td></tr><tr><td><b>HOW IT WORKS</b></td><td>The studio</td><td>Wat gebeurt er als ik boek?</td><td>De 7 stappen van post 2, en hoe je eerste bezoek in de salon eruitziet (zonder adres)</td></tr><tr><td><b>RESULTS</b></td><td>Results</td><td>Werkt het echt?</td><td>Eén voor en na per story, zelfde licht en hoek. Eerst je bestaande klanten, daarna elke 6D-klant</td></tr><tr><td><b>REVIEWS</b></td><td>Reviews</td><td>Wat zeggen anderen?</td><td>Real Reviews gaat hierin op, plus elke review van je reviewpagina, namen geblurd als de klant dat wil</td></tr><tr><td><b>AFTERCARE</b></td><td>Aftercare</td><td>Wat na de afspraak?</td><td>Wassen, drogen, borstelen, slapen, sporten, onderhoud rond week 8-12 en 16-20</td></tr><tr><td><b>FAQ</b></td><td>FAQ</td><td>Mijn vraag</td><td>Je eigen antwoorden uit je Offer-document: prijs vanaf €575 en zelfde prijs voor elke textuur, hoe lang je ze draagt, hoe lang het haar meegaat, kan het mijn haar beschadigen, hoge staart</td></tr><tr><td><b>RAW HAIR</b></td><td>Shop</td><td>Wat voor haar is het?</td><td>Wat raw hair is, volle punten in daglicht, je texturen en lengtes</td></tr><tr><td><b>ORDER</b></td><td>Shop</td><td>Ik wil alleen haar kopen</td><td>'Not near Limburg? I ship.', eerst advies via bericht, inpakken, link naar je shop</td></tr></table><p class="note"><b>De laatste story van elke highlight</b> zegt waar ze boekt: <i>Comment 6D or book here, link in bio</i>. In RAW HAIR en ORDER: <i>Comment RAW or shop at theglowroom.nl</i>. De titels hoeven niet letterlijk zo, geef er gerust je eigen draai aan, zolang het duidelijk blijft.</p><div class="phase"><b>Wat wij doen</b><br>We schrijven de tekst van elk verhaaltje uit jouw eigen antwoorden en maken de covers in je merkkleur. Je oude highlights zetten we in je archief, niet verwijderen, en pas als de nieuwe staan.</div><div class="sub">Wat we van jou nodig hebben</div><label class="check"><input type="checkbox"><span>Akkoord met de 9 highlights</span></label><label class="check"><input type="checkbox"><span>Check elk antwoord in FAQ en AFTERCARE: jij bent de specialist, alleen jij weet of het 100% klopt</span></label>
+    </div>
+  </div>
+  <div class="secnav"></div>
+</section>
+
+<section class="sec" id="s5" data-n="07" data-t="Trefwoord, DM en opvolgen" data-g="Fase 2 · Wij zetten alles klaar" data-sub="Van comment naar consult">
+  <div class="sechead">
+    <button class="back" type="button">← Alle secties</button>
+    <div class="sk">Fase 2 · Wij zetten alles klaar</div>
+    <h2><span class="bign">07</span>Trefwoord, DM en opvolgen</h2>
+    <p class="secsub">Van comment naar consult</p>
+    <div class="bar small"><i></i></div><small class="sc"></small>
+  </div>
+  <div class="step" data-id="k-kw">
+    <div class="head"><input type="checkbox" aria-label="Klaar"><div class="ht"><span class="sn">07.1</span><h3>Je trefwoorden: 6D en RAW</h3><p>Eén woord per deur</p></div><span class="chev">›</span></div>
+    <div class="body">
+<div class="nww"><div class="nw-nu"><b class="nl">Wat je nu hebt</b>Je posts eindigen zonder vraag. Er is geen trefwoord, en elk bericht beantwoord je met de hand. In 30 dagen: 805 weergaven en 0 comments.</div><div class="nw-why why"><b class="nl">Waarom dat niet werkt</b>Wie interesse heeft, weet niet wat ze moet doen, en jij weet niet wie interesse had. Zelfs je collab met 44.433 weergaven leverde daardoor geen consults op.</div><div class="nw-new"><b class="nl">Wat we nu doen en waarom het beter werkt</b>Eén woord per deur. Wie het woord zet, krijgt dezelfde dag een kort bericht met één vraag. Instagram stuurt na een comment maar één automatisch bericht, daarom stelt dat eerste bericht een vraag: wie antwoordt, opent het gesprek, en dan kan jij verder.</div></div><table class="f"><tr><th>Trefwoord</th><th>Wie</th><th>Wat ze krijgt</th></tr><tr><td><b>6D</b></td><td>Wie interesse heeft in een plaatsing</td><td>Een kort bericht over 6D en de vraag om een foto van haar haar, daarna je 6D-gids en het consult</td></tr><tr><td><b>RAW</b></td><td>Wie haar wil kopen</td><td>De vraag welke textuur en lengte ze zoekt, daarna de juiste shoplink</td></tr></table><p class="note">Altijd hetzelfde woord, in hoofdletters: aan het einde van de video op het scherm, en in de eerste zin van je caption.</p><div class="sub">Het eerste automatische bericht · 6D</div><div class="opt best"><span class="tag">Optie 1 · onze aanrader</span><pre>Hi! Thanks for commenting 6D. With 6D, small bundles of raw hair are placed strand by strand and matched to your texture. To see if it suits you: could you send me a photo of your hair in daylight?</pre><button class="copy" type="button">Kopieer</button></div><div class="sub">Het eerste automatische bericht · RAW</div><div class="opt best"><span class="tag">Optie 1 · onze aanrader</span><pre>Hi! Thanks for commenting RAW. Which texture and length are you looking for? Then I&#x27;ll send you the right link.</pre><button class="copy" type="button">Kopieer</button></div><div class="sub">Jouw tweede bericht, als ze antwoordt op 6D</div><div class="opt best"><span class="tag">Optie 1 · onze aanrader</span><pre>Thank you! Your hair looks like a good match to look at together. Here&#x27;s a short guide on how 6D works: [link 6D-gids]
+The first step is a short consult where we look at your hair and what you&#x27;d like. Shall I send you the link?</pre><button class="copy" type="button">Kopieer</button></div><p class="note">Prijzen zetten we niet in je DM. Ze staan in je 6D-gids en op je consultpagina, naast de uitleg. Zo leest ze eerst wat 6D is, en pas dan wat het kost.</p><div class="phase"><b>Wat wij doen</b><br>We schrijven alle DM-teksten en zetten het automatische antwoord op zodra het werkt. Tot dan antwoord jij met de Kopieer-knop.</div><div class="sub">Wat we van jou nodig hebben</div><label class="check"><input type="checkbox"><span>Akkoord met de trefwoorden 6D en RAW</span></label><label class="check"><input type="checkbox"><span>Akkoord met de DM-teksten (of zeg wat je anders wil)</span></label>
+    </div>
+  </div>
+  <div class="step" data-id="k-wa">
+    <div class="head"><input type="checkbox" aria-label="Klaar"><div class="ht"><span class="sn">07.2</span><h3>Je WhatsApp-welkomstbericht</h3><p>Alleen wat je echt aanbiedt</p></div><span class="chev">›</span></div>
+    <div class="body">
+<div class="nww"><div class="nw-nu"><b class="nl">Wat je nu hebt</b>Je automatische welkomstbericht noemt nog 'Microlink Install, Tape-in Install, Hybrid install, Hairstyling, Bridal Packages'.</div><div class="nw-why why"><b class="nl">Waarom dat niet werkt</b>Dit is het eerste wat een nieuwe klant van je leest, en het klopt niet meer: je plaatst alleen nog 6D. Wie nu een bericht stuurt, vraagt naar diensten die je niet meer doet, en dan begin je met nee zeggen. Je audit zegt: dit eerst aanpassen, voor er een trefwoord live gaat.</div><div class="nw-new"><b class="nl">Wat we nu doen en waarom het beter werkt</b>Een kort welkomstbericht met alleen je echte aanbod, één vraag (een foto van haar haar), je eigen reactietijd uit je Offer-document, en de weg naar je shop.</div></div><div class="opt best"><span class="tag">Optie 1 · onze aanrader</span><pre>Hi, thank you for your message! I&#x27;m Anisa from The Glow Room.
+Interested in 6D extensions? Send me a photo of your hair in daylight and tell me what you&#x27;d like (length, volume). I&#x27;ll get back to you within 1 to 2 working days.
+Looking for raw hair? Shop at theglowroom.nl</pre><button class="copy" type="button">Kopieer</button></div><p class="note">Waar: <b>WhatsApp Business → Instellingen → Zakelijke hulpmiddelen → Welkomstbericht</b>. Liever in het Nederlands? Zeg het, dan zetten we het om.</p><div class="sub">Wat we van jou nodig hebben</div><label class="check"><input type="checkbox"><span>Plak het nieuwe welkomstbericht in WhatsApp Business (dit staat op jouw telefoon)</span></label>
+    </div>
+  </div>
+  <div class="step" data-id="k-follow">
+    <div class="head"><input type="checkbox" aria-label="Klaar"><div class="ht"><span class="sn">07.3</span><h3>Opvolgen en bijhouden</h3><p>Niemand meer kwijt</p></div><span class="chev">›</span></div>
+    <div class="body">
+<div class="nww"><div class="nw-nu"><b class="nl">Wat je nu hebt</b>Wie niet meer antwoordt, hoort niets meer van je. Labels gebruik je alleen in drukke periodes, en je hebt geen overzicht van alle aanvragen. Je schatte zelf dat je de meeste klanten verliest nog voor ze contact opnemen.</div><div class="nw-why why"><b class="nl">Waarom dat niet werkt</b>Sophia beslist niet in één keer: €575 of meer is een grote stap. Zonder opvolging valt ze weg. En zonder lijst weet je niet welke video je klanten bracht, dus ook niet waar je meer van moet maken.</div><div class="nw-new"><b class="nl">Wat we nu doen en waarom het beter werkt</b>Vaste berichten voor elk moment, zodat je niet hoeft na te denken, en een eenvoudige lijst die laat zien waar elke klant vandaan kwam.</div></div><div class="sub">Wie vroeg maar niet boekte · 2 berichten, daarna niets meer</div><div class="opt best"><span class="tag">Bericht 1 · na 3 dagen zonder antwoord</span><pre>Hi! Just checking in. If you have any questions about 6D, I&#x27;m happy to help. No rush.</pre><button class="copy" type="button">Kopieer</button></div><div class="opt"><span class="tag">Bericht 2 · een week later, het laatste</span><pre>Hi! I&#x27;ll leave it here for now. Whenever you&#x27;re ready, you can book your consult through the link in my bio. Have a lovely week!</pre><button class="copy" type="button">Kopieer</button></div><div class="sub">Na de aanbetaling</div><div class="opt"><span class="tag">Welkomstbericht na boeken</span><pre>Thank you, your appointment is confirmed! Here&#x27;s how to find the salon: [route]. Before your appointment: [preparation]. I&#x27;ll send you a reminder 48 hours before.</pre><button class="copy" type="button">Kopieer</button></div><p class="note">De herinnering 48 uur vooraf staat al in je eigen proces. Die blijft. Het adres en de route vullen we in na je antwoord in 02.4.</p><div class="sub">Na de afspraak</div><div class="opt"><span class="tag">Week 3-4 · foto als bewijs</span><pre>Hi! Would you send me a photo of your hair now, 3 or 4 weeks later? I&#x27;d love to see how it&#x27;s settled.</pre><button class="copy" type="button">Kopieer</button></div><div class="opt"><span class="tag">Week 6 · voor wie nog geen onderhoud boekte</span><pre>Hi! It&#x27;s been about 6 weeks since your appointment. How is your hair feeling? Your maintenance is due around week 8 to 12. Shall I save you a spot?</pre><button class="copy" type="button">Kopieer</button></div><div class="opt"><span class="tag">Na een goede afspraak · een vriendin</span><pre>Know someone who would love this too? Feel free to send her my page.</pre><button class="copy" type="button">Kopieer</button></div><div class="phase"><b>Wat wij doen</b><br>We maken een eenvoudige lijst waarin je per aanvraag noteert: datum, waar ze je vond (welke video, welk trefwoord) en hoe ver ze is (vraag, consult, aanbetaling, afspraak).</div><div class="sub">Wat we van jou nodig hebben</div><label class="check"><input type="checkbox"><span>Noteer vanaf de lancering bij elke aanvraag waar ze je vond</span></label><label class="check"><input type="checkbox"><span>Stuur 2 opvolgberichten naar wie vroeg maar niet boekte, en daarna niets meer</span></label>
+    </div>
+  </div>
+  <div class="secnav"></div>
+</section>
+
+<section class="sec" id="s6" data-n="08" data-t="Consultpagina, 6D-gids en website" data-g="Fase 2 · Wij zetten alles klaar" data-sub="Eén plek waar alles over 6D staat">
+  <div class="sechead">
+    <button class="back" type="button">← Alle secties</button>
+    <div class="sk">Fase 2 · Wij zetten alles klaar</div>
+    <h2><span class="bign">08</span>Consultpagina, 6D-gids en website</h2>
+    <p class="secsub">Eén plek waar alles over 6D staat</p>
+    <div class="bar small"><i></i></div><small class="sc"></small>
+  </div>
+  <div class="step" data-id="c-page">
+    <div class="head"><input type="checkbox" aria-label="Klaar"><div class="ht"><span class="sn">08.1</span><h3>Je consultpagina</h3><p>Waar je link in bio naartoe gaat</p></div><span class="chev">›</span></div>
+    <div class="body">
+<div class="nww"><div class="nw-nu"><b class="nl">Wat je nu hebt</b>Geen boekingspagina en geen formulier. WhatsApp is de enige plek waar iemand terecht kan. Daar vraag je met de hand naar naam, telefoon, foto's, wensen en eerdere behandelingen.</div><div class="nw-why why"><b class="nl">Waarom dat niet werkt</b>Elke vraag heen en weer kost een dag, terwijl jij 3 lange salondagen per week werkt. Pas na een paar berichten blijkt soms dat iemand niet geschikt is, bijvoorbeeld met haar korter dan kinlengte. En Sophia die om 22 uur aan extensions denkt, kan nergens heen.</div><div class="nw-new"><b class="nl">Wat we nu doen en waarom het beter werkt</b>Eén pagina waar alles over 6D staat, met een formulier dat alle vragen in één keer stelt. Wie niet geschikt is, ziet dat zelf al. Wie wel geschikt is, komt bij jou binnen met alles wat je nodig hebt.</div></div><div class="sub">Wat erop komt</div><div class="vq"><ol><li>Je zin (03.1) en een foto van jou</li><li>Wat 6D is, in 4 stappen: consult, matching, plaatsing, blenden zonder uitdunnen</li><li>Voor wie het is, en eerlijk voor wie niet: haar korter dan kinlengte, actieve haaruitval of hoofdhuidproblemen</li><li>Vanaf €575, dezelfde prijs voor elke textuur, consult €20 (verrekend)</li><li>Je aanbetaling en je annuleringsregel, duidelijk zichtbaar, zodra je in 02.1 kiest welke regel geldt</li><li>Je regio: waar je salon ligt (Limburg, zonder plaatsnaam) en wie naar wie reist (02.1)</li><li>Een aanvraagformulier dat alle vragen in één keer stelt: foto's in daglicht, gewenste lengte en volume, eerdere behandelingen</li><li>Onderaan: 'Looking for raw hair? Visit the shop'</li></ol></div><div class="phase"><b>Wat wij doen</b><br>We bouwen de pagina en het formulier. Aanvragen komen bij jou binnen. De link geven we je zodra hij klaar is.</div><div class="sub">Wat we van jou nodig hebben</div><label class="check"><input type="checkbox"><span>Check de tekst en de prijzen op de pagina voor ze live gaat</span></label><label class="check"><input type="checkbox"><span>Zeg hoe de €20 voor het consult betaald wordt (bijvoorbeeld Tikkie), zodat dat op de pagina klopt</span></label>
+    </div>
+  </div>
+  <div class="step" data-id="c-guide">
+    <div class="head"><input type="checkbox" aria-label="Klaar"><div class="ht"><span class="sn">08.2</span><h3>Je 6D-gids</h3><p>Wat iemand krijgt als ze 6D zet</p></div><span class="chev">›</span></div>
+    <div class="body">
+<div class="nww"><div class="nw-nu"><b class="nl">Wat je nu hebt</b>Elke 6D-vraag komt in je DM. De antwoorden staan al in je Offer-document, maar niemand behalve wij heeft dat gelezen. Je FAQ-highlight is verouderd.</div><div class="nw-why why"><b class="nl">Waarom dat niet werkt</b>Je beantwoordt dezelfde vragen één voor één, in je weinige vrije tijd. En je 10 verwachte bezwaren (te duur, schade, 6D onbekend, zichtbaar, levensduur) blijven open tot iemand het vraagt.</div><div class="nw-new"><b class="nl">Wat we nu doen en waarom het beter werkt</b>Een korte gids die die vragen één keer goed beantwoordt, in jouw woorden. Ze krijgt hem in je tweede DM, voor ze een consult boekt.</div></div><div class="vq"><ol><li>Wat 6D is, en hoe het verschilt van tapes en microlinks</li><li>Voor wie het geschikt is, en voor wie niet</li><li>Hoe lang je ze draagt (indicatief 3 tot 6 maanden) en hoe lang het haar meegaat (naar verwachting 2 tot 5 jaar, afhankelijk van verzorging)</li><li>Prijzen vanaf €575, zelfde prijs voor elke textuur</li><li>Hoe het traject loopt: consult, voorstel, aanbetaling, afspraak, nazorg via WhatsApp</li></ol></div><div class="phase"><b>Wat wij doen</b><br>We maken de gids in jouw stijl, uit jouw eigen antwoorden.</div><div class="sub">Wat we van jou nodig hebben</div><label class="check"><input type="checkbox"><span>Check de gids op elk vakwoord en elk cijfer</span></label>
+    </div>
+  </div>
+  <div class="step" data-id="c-site">
+    <div class="head"><input type="checkbox" aria-label="Klaar"><div class="ht"><span class="sn">08.3</span><h3>Je website</h3><p>Richting, geen deadline</p></div><span class="chev">›</span></div>
+    <div class="body">
+<div class="nww"><div class="nw-nu"><b class="nl">Wat je nu hebt</b>theglowroom.nl is een shop: Home, Shop Now, The Brand, Contact. Er staat geen salon en geen 6D op. De beschrijving die Google toont zegt '3-5 years of longevity'. Je site zegt 'Ethically sourced', terwijl je Offer-document zegt 'Ik streef naar eerlijke sourcing'. En de nieuwsbrief belooft 'special discounts and exclusive offers', die je niet verstuurt.</div><div class="nw-why why"><b class="nl">Waarom dat niet werkt</b>Iedereen die je op Google zoekt, leest '3-5 years' als een belofte, terwijl jij zelf 'naar verwachting 2 tot 5 jaar, afhankelijk van de conditie' schrijft. Een belofte die je niet nakomt, kost vertrouwen. En Sophia zoekt rust en kwaliteit: kortingstaal stoot haar af.</div><div class="nw-new"><b class="nl">Wat we nu doen en waarom het beter werkt</b>Eerst passen we de claims aan naar jouw eigen woorden. Daarna komt er een 6D-pagina naast de shop, met dezelfde inhoud als je consultpagina.</div></div><div class="vq"><ol><li>'3-5 years of longevity' aanpassen naar jouw formulering: naar verwachting 2 tot 5 jaar, afhankelijk van verzorging (dit eerst)</li><li>'Ethically sourced' aanpassen naar wat je zelf schrijft, en de belofte van kortingen in je nieuwsbrief weghalen</li><li>Een 6D-pagina voor de salon, naast de shop</li></ol></div><div class="phase"><b>Wat wij doen</b><br>We passen de claims aan en bouwen de 6D-pagina, afhankelijk van hoe je site gebouwd is en van je antwoord in 02. Geen vaste datum: eerst je profiel en je consultpagina.</div><div class="sub">Wat we van jou nodig hebben</div><label class="check"><input type="checkbox"><span>Laat weten hoe we aan je website kunnen (zie 02.1)</span></label>
+    </div>
+  </div>
+  <div class="secnav"></div>
+</section>
+
+<section class="sec" id="s7" data-n="09" data-t="Reviews en bewijs" data-g="Fase 2 · Wij zetten alles klaar" data-sub="Je reviewpagina staat al klaar">
+  <div class="sechead">
+    <button class="back" type="button">← Alle secties</button>
+    <div class="sk">Fase 2 · Wij zetten alles klaar</div>
+    <h2><span class="bign">09</span>Reviews en bewijs</h2>
+    <p class="secsub">Je reviewpagina staat al klaar</p>
+    <div class="bar small"><i></i></div><small class="sc"></small>
+  </div>
+  <div class="step" data-id="r-page">
+    <div class="head"><input type="checkbox" aria-label="Klaar"><div class="ht"><span class="sn">09.1</span><h3>Je reviewpagina</h3><p>Stuur hem naar al je klanten van vroeger</p></div><span class="chev">›</span></div>
+    <div class="body">
+<div class="nww"><div class="nw-nu"><b class="nl">Wat je nu hebt</b>Je reviewpagina staat live: <a href="https://asofficialagency-source.github.io/as-media/glowroom/" target="_blank" rel="noopener">https://asofficialagency-source.github.io/as-media/glowroom/</a>, maar er is nog niets binnen en hij zit nog niet in je nazorg. Screenshots van reacties bewaarde je tot nu toe los. Je bewijs staat in een oude highlight (Real Reviews) en één quote op je site.</div><div class="nw-why why"><b class="nl">Waarom dat niet werkt</b>Sophia is sceptisch: ze werd al teleurgesteld. Ze gelooft vrouwen die het al deden, niet een belofte. Zonder bewijs blijven haar grootste twijfels open: is het te zien, en beschadigt het mijn haar?</div><div class="nw-new"><b class="nl">Wat we nu doen en waarom het beter werkt</b>Elke klant krijgt dezelfde link, op een vast moment. Elke review wordt bewijs in je highlight REVIEWS, op je consultpagina en in je video's.</div></div><div class="sub">Bericht aan je klanten · in het Engels, pas het gerust aan</div><div class="opt best"><span class="tag">Optie 1 · onze aanrader</span><pre>Hi [name]! I&#x27;m collecting a few reviews for The Glow Room. Would you share yours? It takes 2 minutes: https://asofficialagency-source.github.io/as-media/glowroom/
+Thank you so much!</pre><button class="copy" type="button">Kopieer</button></div><div class="sub">Wat we van jou nodig hebben</div><label class="check"><input type="checkbox"><span>Stuur het naar je Hair Botox-klant, de bruid, je clip-in-klant en je webshopklanten</span></label><label class="check"><input type="checkbox"><span>Stuur het voortaan naar elke 6D-klant, een paar dagen na haar afspraak, samen met de vraag om een Google-review</span></label>
+    </div>
+  </div>
+  <div class="step" data-id="r-case">
+    <div class="head"><input type="checkbox" aria-label="Klaar"><div class="ht"><span class="sn">09.2</span><h3>Elke klant wordt een case</h3><p>Vanaf 8 december</p></div><span class="chev">›</span></div>
+    <div class="body">
+<div class="nww"><div class="nw-nu"><b class="nl">Wat je nu hebt</b>0 6D-cases. Je oudere cases (je Hair Botox-klant en de bruid) wachten nog op toestemming, en geen van beide was 6D.</div><div class="nw-why why"><b class="nl">Waarom dat niet werkt</b>Het bewijs dat Sophia zoekt, bestaat nog niet: voor en na bij een textuur zoals de hare, close-ups van de scheiding en de bevestigingen, en een hoge staart.</div><div class="nw-new"><b class="nl">Wat we nu doen en waarom het beter werkt</b>Bij elke 6D-klant volg je dezelfde 5 stappen. Zo wordt elke afspraak een stuk bewijs, zonder extra werk.</div></div><div class="vq"><ol><li>Toestemming vooraf (02.2)</li><li>Voor-shots, plaatsing, na-shots vanuit dezelfde hoeken, met close-ups van de scheiding en een hoge staart</li><li>Een korte review op camera: 'Wat was je grootste twijfel? Hoe voelt het nu?'</li><li>De reviewpagina-link na de afspraak, en een foto in week 3-4</li><li>Een collab-uitnodiging bij het posten</li></ol></div><div class="phase"><b>Wat wij doen</b><br>We maken van elke klant een case: het resultaat, wat ze wilde, wat je deed, en de uitnodiging voor een consult.</div><div class="sub">Wat we van jou nodig hebben</div><label class="check"><input type="checkbox"><span>Volg deze 5 stappen bij elke 6D-klant</span></label>
+    </div>
+  </div>
+  <div class="secnav"></div>
+</section>
+
+<section class="sec" id="s8" data-n="10" data-t="Je persoonlijke account" data-g="Fase 2 · Wij zetten alles klaar" data-sub="@nis.toko · hier leren mensen jou kennen">
+  <div class="sechead">
+    <button class="back" type="button">← Alle secties</button>
+    <div class="sk">Fase 2 · Wij zetten alles klaar</div>
+    <h2><span class="bign">10</span>Je persoonlijke account</h2>
+    <p class="secsub">@nis.toko · hier leren mensen jou kennen</p>
+    <div class="bar small"><i></i></div><small class="sc"></small>
+  </div>
+  <div class="step" data-id="nb-why">
+    <div class="head"><input type="checkbox" aria-label="Klaar"><div class="ht"><span class="sn">10.1</span><h3>Wat is een personal brand?</h3><p>Mensen boeken bij een persoon</p></div><span class="chev">›</span></div>
+    <div class="body">
+<div class="nww"><div class="nw-nu"><b class="nl">Wat je nu hebt</b>@nis.toko bestaat, maar is leeg. Je verhaal mag gebruikt worden (Jouw Verhaal), maar het staat nergens. Op @theglowroom.nl zie je vooral producten, niet jou.</div><div class="nw-why why"><b class="nl">Waarom dat niet werkt</b>Bij een behandeling van €575 of meer wil een klant weten wie haar haar aanraakt. Een profiel vol productfoto's vertelt dat niet.</div><div class="nw-new"><b class="nl">Wat we nu doen en waarom het beter werkt</b>Een <b>personal brand</b> is jij als persoon online: je verhaal, je waarden, je dag. De twee accounts werken samen. Op @theglowroom.nl toon je het werk en boekt ze. Op @nis.toko leert ze <b>jou</b> kennen, en dat vertrouwen brengt ze naar de salon.</div></div><table class="f"><tr><th></th><th>@theglowroom.nl</th><th>@nis.toko</th></tr><tr><td>Wat ze ziet</td><td>Je werk, 6D, resultaten, de shop</td><td>Jij: je verhaal, je dag, je standpunten</td></tr><tr><td>Wat ze doet</td><td>Comment 6D of RAW, consult boeken</td><td>Je volgen, en doorklikken naar @theglowroom.nl</td></tr><tr><td>Hoe ze samenwerken</td><td>Video's over jou post je vanaf @nis.toko als collab met @theglowroom.nl, zodat ze op allebei verschijnen</td><td>In je bio staat @theglowroom.nl, en je link gaat naar dezelfde consultpagina</td></tr></table><p class="note">Je gaf ons in Jouw Verhaal toestemming om over jou te vertellen: je studie fiscaal recht en je juridische achtergrond, je werk naast het ondernemen, het moederschap, je eigen ervaringen met extensions, waarom je The Glow Room begon, en de uitdagingen als ondernemer.</p><div class="why"><b>Waarom:</b> een vrouw met een juridische achtergrond die geen dingen belooft die ze niet kan waarmaken: dat is precies wat Sophia zoekt.</div><label class="check"><input type="checkbox"><span>Gelezen</span></label>
+    </div>
+  </div>
+  <div class="step" data-id="nb-name">
+    <div class="head"><input type="checkbox" aria-label="Klaar"><div class="ht"><span class="sn">10.2</span><h3>Naam op @nis.toko</h3><p>Je naam en een zoekwoord</p></div><span class="chev">›</span></div>
+    <div class="body">
+<div class="nww"><div class="nw-nu"><b class="nl">Wat je nu hebt</b>Een leeg profiel zonder naam of zoekwoord.</div><div class="nw-why why"><b class="nl">Waarom dat niet werkt</b>Wie je zoekt of je naam onder een video ziet staan, weet niet dat jij achter The Glow Room zit.</div><div class="nw-new"><b class="nl">Wat we nu doen en waarom het beter werkt</b>Je volledige naam en een zoekwoord, zodat ze je vindt en meteen weet wat je doet.</div></div><div class="opt best"><span class="tag">Optie 1 · onze aanrader</span><pre>Anisa Toko | 6D Extensions</pre><span class="cnt">26/30 tekens</span><button class="copy" type="button">Kopieer</button></div><div class="opt"><span class="tag">Optie 2</span><pre>Anisa | Founder The Glow Room</pre><span class="cnt">29/30 tekens</span><button class="copy" type="button">Kopieer</button></div><div class="opt"><span class="tag">Optie 3</span><pre>Anisa Toko | Hair Specialist</pre><span class="cnt">28/30 tekens</span><button class="copy" type="button">Kopieer</button></div><p class="note"><b>Liever je eigen versie?</b> Zorg dat deze 3 dingen erin staan: je naam · een zoekwoord · max 30 tekens</p><div class="phase"><b>Wat wij doen</b><br>We zetten je profiel op met je gekozen naam.</div><div class="sub">Wat we van jou nodig hebben</div><label class="check"><input type="checkbox"><span>Kies optie 1, 2 of 3</span></label>
+    </div>
+  </div>
+  <div class="step" data-id="nb-bio">
+    <div class="head"><input type="checkbox" aria-label="Klaar"><div class="ht"><span class="sn">10.3</span><h3>Bio op @nis.toko</h3><p>Wie je bent, en de weg naar je salon</p></div><span class="chev">›</span></div>
+    <div class="body">
+<div class="nww"><div class="nw-nu"><b class="nl">Wat je nu hebt</b>Geen bio.</div><div class="nw-why why"><b class="nl">Waarom dat niet werkt</b>Wie op je profiel komt, weet niet wie je bent en hoe ze bij je salon komt.</div><div class="nw-new"><b class="nl">Wat we nu doen en waarom het beter werkt</b>Een bio die zegt wie je bent, The Glow Room noemt (als klikbare tag), en eindigt met waar ze boekt.</div></div><div class="opt best"><span class="tag">Optie 1 · onze aanrader</span><pre>I build The Glow Room · 6D extensions for fine &amp; textured hair
+Studied tax law · mother of two
+Book here ↓</pre><span class="cnt">106/150 tekens</span><button class="copy" type="button">Kopieer</button></div><div class="opt"><span class="tag">Optie 2</span><pre>I build The Glow Room, from law student to hair specialist
+Mother of two · researching raw hair since 2018
+Book here ↓</pre><span class="cnt">118/150 tekens</span><button class="copy" type="button">Kopieer</button></div><div class="opt"><span class="tag">Optie 3</span><pre>I help women with fine &amp; textured hair find their 6D match
+Founder of The Glow Room · studied tax law · mother of two
+Book here ↓</pre><span class="cnt">129/150 tekens</span><button class="copy" type="button">Kopieer</button></div><p class="note"><b>Liever je eigen versie?</b> Zorg dat deze 4 dingen erin staan: begint met 'I build' of 'I help' · The Glow Room · wie je bent (studie, moeder) · Book here ↓, met je consultpagina als link. Jaren ervaring zetten we erbij zodra je ze bevestigt (02.4). Na je keuze in 04.1 maken we van 'The Glow Room' een klikbare tag naar je @naam.</p><div class="phase"><b>Wat wij doen</b><br>We zetten je bio en dezelfde link als op @theglowroom.nl.</div><div class="sub">Wat we van jou nodig hebben</div><label class="check"><input type="checkbox"><span>Kies je bio</span></label><label class="check"><input type="checkbox"><span>Stuur een portret voor je profielfoto</span></label>
+    </div>
+  </div>
+  <div class="step" data-id="nb-ideas">
+    <div class="head"><input type="checkbox" aria-label="Klaar"><div class="ht"><span class="sn">10.4</span><h3>Ideeën voor je video's</h3><p>Uit Jouw Verhaal</p></div><span class="chev">›</span></div>
+    <div class="body">
+<div class="vq"><ol><li><b>'I studied tax law. Now I do hair.'</b> · waarom je die stap zette, en wat je studie je leerde over eerlijk zijn</li><li><b>Waarom ik nooit 'invisible' beloof</b> · je juridische blik op claims in de haarwereld. Een sterk standpunt dat niemand anders zo kan brengen</li><li><b>Mijn eigen ervaring met extensions</b> · wat er misging, en waarom je daarom alles anders doet (je antwoord in 02.1)</li><li><b>Sinds 2018 op zoek naar het juiste haar</b> · hoe je leveranciers test, met raw hair in je handen</li><li><b>Een dag als moeder en ondernemer</b> · je kinderen alleen onherkenbaar (handjes, van achteren), nooit hun namen</li><li><b>Ondernemen naast een baan</b> · hoe je studie, werk en The Glow Room combineerde, zonder je werkgever te noemen</li><li><b>Achter de schermen met je partner</b> · hij mag in beeld, als je dat wil</li></ol></div><p class="note">Deze ideeën staan uitgewerkt in je contentbord. Je kan ze filmen op een gewone dag, ook zonder klant.</p><div class="sub">Wat we van jou nodig hebben</div><label class="check"><input type="checkbox"><span>Kies de 3 ideeën waar je mee wil starten</span></label>
+    </div>
+  </div>
+  <div class="step" data-id="nb-rules">
+    <div class="head"><input type="checkbox" aria-label="Klaar"><div class="ht"><span class="sn">10.5</span><h3>Wat nooit op @nis.toko komt</h3><p>Jouw grenzen uit Jouw Verhaal</p></div><span class="chev">›</span></div>
+    <div class="body">
+<label class="check"><input type="checkbox"><span>Je kinderen herkenbaar in beeld, of hun namen</span></label><label class="check"><input type="checkbox"><span>Je werkgever, je privéfinanciën en je woonadres</span></label><label class="check"><input type="checkbox"><span>Je exacte vestigingsplaats: Limburg mag, je dorp of stad niet</span></label><label class="check"><input type="checkbox"><span>Je persoonlijke ontwikkeling als ondernemer: dat hield je erbuiten</span></label>
+    </div>
+  </div>
+  <div class="secnav"></div>
+</section>
+
+<section class="sec" id="s9" data-n="11" data-t="Google en andere platformen" data-g="Fase 2 · Wij zetten alles klaar" data-sub="Eerst Instagram en Google goed, de rest daarna">
+  <div class="sechead">
+    <button class="back" type="button">← Alle secties</button>
+    <div class="sk">Fase 2 · Wij zetten alles klaar</div>
+    <h2><span class="bign">11</span>Google en andere platformen</h2>
+    <p class="secsub">Eerst Instagram en Google goed, de rest daarna</p>
+    <div class="bar small"><i></i></div><small class="sc"></small>
+  </div>
+  <div class="step" data-id="g-google">
+    <div class="head"><input type="checkbox" aria-label="Klaar"><div class="ht"><span class="sn">11.1</span><h3>Google-bedrijfsprofiel en instellingen</h3><p>Gratis, en vrouwen zoeken er op '6D extensions'</p></div><span class="chev">›</span></div>
+    <div class="body">
+<div class="nww"><div class="nw-nu"><b class="nl">Wat je nu hebt</b>Je vermoedt zelf dat je geen Google-bedrijfsprofiel hebt.</div><div class="nw-why why"><b class="nl">Waarom dat niet werkt</b>Wie zoekt op '6D extensions' of 'hair extensions Limburg', vindt je niet. En Google-reviews staan op je eigen lijst van bewijs dat nog ontbreekt.</div><div class="nw-new"><b class="nl">Wat we nu doen en waarom het beter werkt</b>Een Google-profiel werkt elke dag voor je, ook als je niet post. Reviews op Google zijn bewijs dat iedereen kan zien, ook wie niet op Instagram zit.</div></div><div class="phase"><b>Wat wij doen</b><br>Na je antwoord in 02.1 zetten we je profiel op of vullen we het aan: je zin (03.1), je diensten met prijzen vanaf, je link naar je consultpagina en je foto's. In de beschrijving zetten we één zin met de talen waarin je klanten helpt: dat helpt bij lokaal zoeken, en het is de enige plek waar talen komen. Je plaatsnaam tonen we niet, zoals je vroeg: Google laat een servicegebied zonder adres toe.</div><div class="sub">Instellingen die we zetten</div><label class="check"><input type="checkbox"><span>Servicegebied in plaats van een adres, categorie hair extensions of kapsalon</span></label><label class="check"><input type="checkbox"><span>Berichten aan, met je reactietijd van 1 tot 2 werkdagen</span></label><label class="check"><input type="checkbox"><span>Openingstijden: op afspraak</span></label><label class="check"><input type="checkbox"><span>Tweestapsverificatie aan op het Google-account waarmee je het profiel beheert</span></label><div class="sub">Daarna, elke week</div><label class="check"><input type="checkbox"><span>1 update en 3 foto's per week, zoals in je contentbord</span></label><div class="sub">Wat we van jou nodig hebben</div><label class="check"><input type="checkbox"><span>Laat weten of je een profiel hebt, en op welk e-mailadres</span></label><label class="check"><input type="checkbox"><span>Vraag elke klant na haar afspraak ook om een Google-review</span></label>
+    </div>
+  </div>
+  <div class="step" data-id="g-later">
+    <div class="head"><input type="checkbox" aria-label="Klaar"><div class="ht"><span class="sn">11.2</span><h3>Waarom TikTok, YouTube, Facebook, Pinterest en LinkedIn later komen</h3><p>Later, niet nooit</p></div><span class="chev">›</span></div>
+    <div class="body">
+<div class="nww"><div class="nw-nu"><b class="nl">Wat je nu hebt</b>Op TikTok zet je soms dezelfde video's, zonder link in je bio en zonder vastgezette posts. Facebook, YouTube, Pinterest en LinkedIn gebruik je niet. Op Instagram post je eens in de paar maanden.</div><div class="nw-why why"><b class="nl">Waarom dat niet werkt</b>Wie nu vijf kanalen opent, heeft straks vijf halve kanalen die elk naar een profiel en een consultpad sturen dat nog niet klaar is. Dat kost jouw tijd en levert geen consults op.</div><div class="nw-new"><b class="nl">Wat we nu doen en waarom het beter werkt</b>Eerst maken we Instagram en Google sterk, met een profiel dat uitlegt wat je doet en een consultpagina waar iemand kan boeken. Dan zetten we de andere kanalen een voor een aan, elk met een account, instellingen en dezelfde video's:</div></div><table class="f"><tr><th>Wanneer</th><th>Platform</th><th>Waarom</th></tr><tr><td>Zodra je 3 reels per week haalt</td><td><b>TikTok</b></td><td>Dezelfde video's, zonder extra werk. Link in bio en vastgezette posts zoals op Instagram</td></tr><tr><td>Daarna</td><td><b>Facebook en Threads</b></td><td>Aanvinken bij elke post: extra bereik, en daar zitten veel vrouwen van 30 tot 50</td></tr><tr><td>Vanaf je eerste 6D-afspraken</td><td><b>YouTube</b></td><td>Lange video's (een volledige afspraak, 6D uitgelegd) bouwen sneller vertrouwen, mensen zoeken er actief, en Shorts geven gratis extra bereik</td></tr><tr><td>Als de rest loopt</td><td><b>Pinterest</b></td><td>Foto's van resultaten blijven daar jaren gevonden worden</td></tr><tr><td>Optioneel, voor @nis.toko</td><td><b>LinkedIn</b></td><td>Je verhaal als ondernemer met een juridische achtergrond</td></tr></table><p class="note">Je contentbord laat al zien wat er per platform komt. In dit plan zetten we ze pas aan als Instagram loopt, en dan krijgt elk platform hier zijn eigen blok met instellingen.</p><div class="why"><b>Waarom:</b> één kanaal dat werkt, is meer waard dan vijf halve. Je tijd gaat eerst naar je klanten en je filmdagen.</div><label class="check"><input type="checkbox"><span>Gelezen</span></label>
+    </div>
+  </div>
+  <div class="secnav"></div>
+</section>
+
+<section class="sec" id="z1" data-n="12" data-t="Content pushen" data-g="Fase 3 · Content pushen" data-sub="Kort: zo brengt je content consults · het volledige plan staat in je contentbord">
+  <div class="sechead">
+    <button class="back" type="button">← Alle secties</button>
+    <div class="sk">Fase 3 · Content pushen</div>
+    <h2><span class="bign">12</span>Content pushen</h2>
+    <p class="secsub">Kort: zo brengt je content consults · het volledige plan staat in je contentbord</p>
+    <div class="bar small"><i></i></div><small class="sc"></small>
+  </div>
+  <div class="step" data-id="ct-funnel">
+    <div class="head"><input type="checkbox" aria-label="Klaar"><div class="ht"><span class="sn">12.1</span><h3>Hoe een video een consult wordt</h3><p>3 lagen, elke video één taak</p></div><span class="chev">›</span></div>
+    <div class="body">
+<div class="nww"><div class="nw-nu"><b class="nl">Wat je nu hebt</b>Vooral productfoto's en productvideo's, oude shootbeelden en een paar reviews. Geen uitleg over 6D, niets over jou, en geen vraag aan het einde.</div><div class="nw-why why"><b class="nl">Waarom dat niet werkt</b>Sophia kent 6D nog niet. Een productfoto legt niet uit wat 6D is, bouwt geen vertrouwen op, en vraagt haar niets.</div><div class="nw-new"><b class="nl">Wat we nu doen en waarom het beter werkt</b>Elke video heeft één taak. Samen brengen ze haar van 'wat is 6D?' naar 'ik boek een consult'. Dit is de ruwe richting, de exacte verdeling en alle formats staan in je contentbord.</div></div><table class="f"><tr><th>Laag</th><th>Van elke 5 video's</th><th>Taak</th><th>Voorbeelden</th></tr><tr><td><b>1 · Gezien worden</b> (TOF)</td><td>3</td><td>Nieuwe vrouwen bereiken en 6D uitleggen</td><td>Voor en na, het proces van A tot Z, 'What 6D extensions actually are', mythe tegenover feit</td></tr><tr><td><b>2 · Vertrouwen</b> (MOF)</td><td>1</td><td>Laten zien hoe jij werkt</td><td>Textuur matchen, wat je checkt bij een consult, waarom het haar herbruikbaar is</td></tr><tr><td><b>3 · Boeken</b> (BOF)</td><td>1</td><td>De laatste twijfel wegnemen</td><td>De review van je klant, 'POV: your first consult with me'</td></tr></table><label class="check"><input type="checkbox"><span>Gelezen</span></label>
+    </div>
+  </div>
+  <div class="step" data-id="ct-rhythm">
+    <div class="head"><input type="checkbox" aria-label="Klaar"><div class="ht"><span class="sn">12.2</span><h3>Een haalbaar ritme</h3><p>Starten met 3, opbouwen naar 5 per week</p></div><span class="chev">›</span></div>
+    <div class="body">
+<div class="nww"><div class="nw-nu"><b class="nl">Wat je nu hebt</b>Je post eens in de paar maanden, volgens jezelf één story in de laatste drie maanden, en 0 reels in de 30 dagen tot 24/11.</div><div class="nw-why why"><b class="nl">Waarom dat niet werkt</b>Wie je één keer ziet, vergeet je. Maar je doet alles alleen, met 3 lange salondagen per week en twee kinderen. Een ritme dat extra filmdagen vraagt, hou je niet vol.</div><div class="nw-new"><b class="nl">Wat we nu doen en waarom het beter werkt</b>We filmen rond echte afspraken: één filmdag per twee weken levert ongeveer 12 video's op, plus korte clips tijdens je gewone afspraken. Zo heb je genoeg zonder elke dag te filmen.</div></div><table class="f"><tr><th>Wat</th><th>Hoe</th></tr><tr><td>Hoeveel</td><td>Starten met minstens 3 reels per week op @theglowroom.nl, opbouwen naar 5 zoals in je contentbord. Op @nis.toko 3 per week zodra hij opgezet is</td></tr><tr><td>Filmdagen</td><td>Dinsdag 8 december en woensdag 30 december, daarna om de twee weken</td></tr><tr><td>Wanneer posten</td><td>Tussen 18 en 21 uur: dan is je publiek het actiefst. Vaste dagen zijn niet nodig</td></tr><tr><td>Vraag onder elke video</td><td>Eén vraag. Meestal <b>Comment 6D</b>, soms 'Book here, link in bio' of 'Comment RAW'</td></tr><tr><td>Taal</td><td>Engels, zoals nu: Antwerpen en Londen staan ook in je top 5</td></tr><tr><td>Elke dag (15 minuten)</td><td>Elke comment en elk DM dezelfde dag beantwoorden, en reageren op 5 posts van vrouwen en makers in je doelgroep</td></tr></table><label class="check"><input type="checkbox"><span>Gelezen</span></label>
+    </div>
+  </div>
+  <div class="step" data-id="ct-collab">
+    <div class="head"><input type="checkbox" aria-label="Klaar"><div class="ht"><span class="sn">12.3</span><h3>Collabs: je beste bereik</h3><p>Bij elke post</p></div><span class="chev">›</span></div>
+    <div class="body">
+<div class="nww"><div class="nw-nu"><b class="nl">Wat je nu hebt</b>Je twee best bekeken video's ooit waren collabs: 44.433 en 14.147 weergaven. Je eigen best bekeken post had er 4.620.</div><div class="nw-why why"><b class="nl">Waarom dat niet werkt</b>Die collabs bereikten veel mensen, maar er stond geen vraag onder en geen pad naar een consult. Daardoor bleef er niets van over.</div><div class="nw-new"><b class="nl">Wat we nu doen en waarom het beter werkt</b>Elke klantvideo wordt een collab (als ze akkoord gaf), en elke video eindigt met Comment 6D. Zo krijg je het bereik van een collab, en een weg naar je consult.</div></div><label class="check"><input type="checkbox"><span>Nodig bij elke klantvideo je klant uit als collaborator (als ze akkoord gaf)</span></label><label class="check"><input type="checkbox"><span>Doe hetzelfde met modellen, fotografen en partners waarmee je werkt, en met video's van @nis.toko</span></label><p class="note">Waar: bij het posten → <b>Personen taggen → Medewerker uitnodigen</b>. Je video verschijnt dan ook op haar profiel.</p>
+    </div>
+  </div>
+  <div class="step" data-id="ct-measure">
+    <div class="head"><input type="checkbox" aria-label="Klaar"><div class="ht"><span class="sn">12.4</span><h3>Wat we meten</h3><p>Consults, geen likes</p></div><span class="chev">›</span></div>
+    <div class="body">
+<div class="nww"><div class="nw-nu"><b class="nl">Wat je nu hebt</b>Geen overzicht van aanvragen, labels alleen als het druk is, en je weet niet uit welke video een klant kwam.</div><div class="nw-why why"><b class="nl">Waarom dat niet werkt</b>Zonder cijfers maak je meer van wat leuk voelt, niet van wat consults brengt.</div><div class="nw-new"><b class="nl">Wat we nu doen en waarom het beter werkt</b>Elke week kijken we naar deze cijfers, en maken we meer van de video's die consults brengen.</div></div><label class="check"><input type="checkbox"><span>Comments met 6D en RAW per video</span></label><label class="check"><input type="checkbox"><span>Aanvragen via je consultpagina</span></label><label class="check"><input type="checkbox"><span>Consults, aanbetalingen en afspraken, met de bron erbij (07.3)</span></label>
+    </div>
+  </div>
+  <div class="secnav"></div>
+</section>
+
+<section class="sec" id="z2" data-n="13" data-t="Filmdag 8 december" data-g="Fase 3 · Content pushen" data-sub="Je eerste echte 6D-klant · het draaiboek staat in je contentbord">
+  <div class="sechead">
+    <button class="back" type="button">← Alle secties</button>
+    <div class="sk">Fase 3 · Content pushen</div>
+    <h2><span class="bign">13</span>Filmdag 8 december</h2>
+    <p class="secsub">Je eerste echte 6D-klant · het draaiboek staat in je contentbord</p>
+    <div class="bar small"><i></i></div><small class="sc"></small>
+  </div>
+  <div class="step" data-id="fd-plan">
+    <div class="head"><input type="checkbox" aria-label="Klaar"><div class="ht"><span class="sn">13.1</span><h3>Wat er die dag gebeurt</h3><p>Eén afspraak, content tot je tweede filmdag</p></div><span class="chev">›</span></div>
+    <div class="body">
+<div class="nww"><div class="nw-nu"><b class="nl">Wat je nu hebt</b>Je eerste 6D-klant komt op dinsdag 8 december. Tot nu toe film je niet vast bij afspraken, en je hebt nog geen 6D-bewijs.</div><div class="nw-why why"><b class="nl">Waarom dat niet werkt</b>Zonder beelden van je eerste 6D-klant blijft alles uitleg zonder bewijs, en moet je straks apart filmdagen inplannen.</div><div class="nw-new"><b class="nl">Wat we nu doen en waarom het beter werkt</b>Uit die ene afspraak halen we ongeveer <b>12 reels</b>, genoeg tot je tweede filmdag op woensdag 30 december. Je eerste klant wordt meteen je eerste bewijs.</div></div><div class="vq"><ol><li>Aankomst en voor-shots</li><li>Consult (20 seconden is genoeg)</li><li>Matching: raw hair naast haar eigen haar</li><li>Voorbereiding: wassen, föhnen, silk press</li><li>Plaatsing, strand voor strand</li><li>Blenden, zonder haar eigen haar uit te dunnen</li><li>De reveal aan de spiegel: echte reactie, niet regisseren</li><li>Na-shots: hoge staart, scheiding</li><li>Review op camera</li><li>Jij alleen, 5 minuten na de afspraak</li></ol></div><p class="note">Het volledige draaiboek, met de shotlist en de hooks, staat in je contentbord en je tracker. Hier staat alleen hoe de dag eruitziet.</p><label class="check"><input type="checkbox"><span>Gelezen</span></label>
+    </div>
+  </div>
+  <div class="step" data-id="fd-prep">
+    <div class="head"><input type="checkbox" aria-label="Klaar"><div class="ht"><span class="sn">13.2</span><h3>Je checklist vooraf</h3><p>Zodat je niets mist</p></div><span class="chev">›</span></div>
+    <div class="body">
+<label class="check"><input type="checkbox"><span>Schriftelijk akkoord van je klant (02.2)</span></label><label class="check"><input type="checkbox"><span>2 telefoons: één op statief op ooghoogte, één vrij voor close-ups</span></label><label class="check"><input type="checkbox"><span>Lens schoon, vliegtuigmodus, batterij vol, 4K/30, verticaal</span></label><label class="check"><input type="checkbox"><span>Daglicht of ringlamp, en een spiegel in beeld voor de reveal</span></label><label class="check"><input type="checkbox"><span>Na elke stap 10 seconden beeld. Laat je klant nooit wachten voor een take</span></label>
+    </div>
+  </div>
+  <div class="secnav"></div>
+</section>
+
+<section class="sec" id="z3" data-n="14" data-t="Optie: editing" data-g="Fase 3 · Content pushen" data-sub="Jij kiest">
+  <div class="sechead">
+    <button class="back" type="button">← Alle secties</button>
+    <div class="sk">Fase 3 · Content pushen</div>
+    <h2><span class="bign">14</span>Optie: editing</h2>
+    <p class="secsub">Jij kiest</p>
+    <div class="bar small"><i></i></div><small class="sc"></small>
+  </div>
+  <div class="step" data-id="ed-opt">
+    <div class="head"><input type="checkbox" aria-label="Klaar"><div class="ht"><span class="sn">14.1</span><h3>Wie je reels afwerkt: jij of wij</h3><p>Een optie, geen verplichting</p></div><span class="chev">›</span></div>
+    <div class="body">
+<div class="nww"><div class="nw-nu"><b class="nl">Wat je nu hebt</b>Je werkt je video's zelf af, naast alles wat je al alleen doet.</div><div class="nw-why why"><b class="nl">Waarom dat niet werkt</b>Bij 3 lange salondagen per week blijft afwerken snel liggen, en dan wordt er niet gepost. Dat is precies hoe je bij 0 reels in 30 dagen kwam.</div><div class="nw-new"><b class="nl">Wat we nu doen en waarom het beter werkt</b>Je kiest. Zelf blijven doen mag, met de richtlijnen uit je contentbord. Wil je dat wij het doen, dan vul je de <b>editing-intake</b> in: welke stijl je wil, welke video's je mooi vindt en wat je niet wil. Bespreek het met Samuel, hij zegt je wat het inhoudt.</div></div><table class="f"><tr><th></th><th>Zelf doen</th><th>Wij doen het</th></tr><tr><td>Wat jij doet</td><td>Filmen en afwerken</td><td>Filmen en je beelden in de map zetten</td></tr><tr><td>Wat je nodig hebt</td><td>De richtlijnen in je contentbord</td><td>De editing-intake, ingevuld</td></tr></table><div class="sub">Wat we van jou nodig hebben</div><label class="check"><input type="checkbox"><span>Laat weten of je het zelf doet, of de editing-intake invult</span></label>
+    </div>
+  </div>
+  <div class="secnav"></div>
+</section>
+
+<section class="sec" id="z4" data-n="15" data-t="Je regels" data-g="Fase 3 · Content pushen" data-sub="Wat altijd geldt, op elk account">
+  <div class="sechead">
+    <button class="back" type="button">← Alle secties</button>
+    <div class="sk">Fase 3 · Content pushen</div>
+    <h2><span class="bign">15</span>Je regels</h2>
+    <p class="secsub">Wat altijd geldt, op elk account</p>
+    <div class="bar small"><i></i></div><small class="sc"></small>
+  </div>
+  <div class="step" data-id="rl-1">
+    <div class="head"><input type="checkbox" aria-label="Klaar"><div class="ht"><span class="sn">15.1</span><h3>Altijd</h3><p>Tonen, niet beloven</p></div><span class="chev">›</span></div>
+    <div class="body">
+<div class="nww"><div class="nw-nu"><b class="nl">Wat je nu hebt</b>Online staan claims die je zelf uitsluit: 'Invisible' in je naam, 'undetectable' in je bio, '3-5 years of longevity' en 'Ethically sourced' op je site, en een nieuwsbrief die kortingen belooft.</div><div class="nw-why why"><b class="nl">Waarom dat niet werkt</b>Je Offer-document zegt zelf: 'Dit zijn doelen, geen absolute garanties'. Sophia is sceptisch over beloftes, en één belofte die niet klopt, maakt al het andere ongeloofwaardig.</div><div class="nw-new"><b class="nl">Wat we nu doen en waarom het beter werkt</b>Deze regels gelden voor elke tekst, elke video en elk account. Ze komen uit je eigen Offer-document.</div></div><label class="check"><input type="checkbox"><span>Tonen wat er gebeurt, niet beloven wat het oplevert</span></label><label class="check"><input type="checkbox"><span>Levensduur altijd zo: <b>naar verwachting 2 tot 5 jaar, afhankelijk van verzorging</b></span></label><label class="check"><input type="checkbox"><span>Eén vraag per video</span></label><label class="check"><input type="checkbox"><span>Engels in je content, rustig en eerlijk</span></label><label class="check"><input type="checkbox"><span>Toestemming van je klant voor je iets van haar toont</span></label>
+    </div>
+  </div>
+  <div class="step" data-id="rl-2">
+    <div class="head"><input type="checkbox" aria-label="Klaar"><div class="ht"><span class="sn">15.2</span><h3>Nooit</h3><p>Je eigen lijst, uit je Offer-document</p></div><span class="chev">›</span></div>
+    <div class="body">
+<label class="check"><input type="checkbox"><span>'Invisible', 'undetectable' of 'onzichtbaar'</span></label><label class="check"><input type="checkbox"><span>'Zonder schade' of 'no damage': je schreef zelf dat extensions niet volledig zonder risico zijn</span></label><label class="check"><input type="checkbox"><span>Een gegarandeerde levensduur</span></label><label class="check"><input type="checkbox"><span>'Permanent', ook niet bij Hair Botox</span></label><label class="check"><input type="checkbox"><span>De 30/90-dagengarantie, zolang ze niet juridisch getoetst is</span></label><label class="check"><input type="checkbox"><span>Kortingen of 'special discounts' die je niet echt geeft</span></label><label class="check"><input type="checkbox"><span>Jaren ervaring die je niet bevestigd hebt</span></label><label class="check"><input type="checkbox"><span>Je kinderen herkenbaar, of hun namen</span></label>
+    </div>
+  </div>
+  <div class="secnav"></div>
+</section>
+
+<footer>AS Media · voor Anisa · The Glow Room</footer>
+</div>
+<script>
+  document.documentElement.classList.remove('nojs');document.documentElement.classList.add('js');
+  const KEY='gr-st';
+  let saved={}; try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+  const secs=[...document.querySelectorAll('.sec')];
+  const allSteps=[...document.querySelectorAll('.step')];
+  const GROUPS=[['Fase 1 · Jouw input','a','Lezen, antwoorden, goedkeuren · tegen woensdag 2/12'],['Fase 2 · Wij zetten alles klaar','s','Profiel, pagina, DM, reviews · klaar voor maandag 7/12'],['Fase 3 · Content pushen','z','Vanaf de filmdag van dinsdag 8/12']];
+  const tiles={}; const gEls=[];
+  const gEl=document.getElementById('groups');
+  GROUPS.forEach(([name,cls,sub])=>{
+    const list=secs.filter(s=>s.dataset.g===name); if(!list.length) return;
+    const g=document.createElement('div'); g.className='group';
+    g.innerHTML='<div class="ghead"><b>'+name+'</b><span>'+sub+'</span><div class="gp"><span class="bar"><i></i></span><em></em></div></div><div class="grid"></div>'; g.dataset.g=name; gEls.push(g);
+    list.forEach(s=>{
+      const b=document.createElement('button'); b.className='tile'; b.type='button';
+      b.innerHTML='<span class="n">'+s.dataset.n+'</span><span class="t">'+s.dataset.t+'</span><span class="s">'+s.dataset.sub+'</span><span class="p"><span class="bar"><i></i></span><em></em></span>';
+      b.querySelector('em').style.fontStyle='normal';
+      b.onclick=()=>{go(s.id)};
+      g.querySelector('.grid').appendChild(b); tiles[s.id]=b;
+    });
+    gEl.appendChild(g);
+  });
+  secs.forEach((s,i)=>{
+    s.querySelector('.back').onclick=()=>{go('')};
+    const nav=s.querySelector('.secnav');
+    if(i>0){const p=document.createElement('button');p.textContent='← '+secs[i-1].dataset.n+' '+secs[i-1].dataset.t;p.onclick=()=>{go(secs[i-1].id)};nav.appendChild(p)}
+    const n=document.createElement('button');n.className='next';
+    if(i<secs.length-1){n.textContent='Volgende: '+secs[i+1].dataset.n+' '+secs[i+1].dataset.t+' →';n.onclick=()=>{go(secs[i+1].id)}}
+    else{n.textContent='Terug naar alle secties';n.onclick=()=>{go('')}}
+    nav.appendChild(n);
+  });
+  function update(){
+    const done=allSteps.filter(s=>s.querySelector('input').checked).length;
+    document.getElementById('bar').style.width=(done/allSteps.length*100)+'%';
+    document.getElementById('count').textContent=done+' van '+allSteps.length+' blokken klaar';
+    secs.forEach(s=>{
+      const st=[...s.querySelectorAll('.step')],d=st.filter(x=>x.querySelector('input').checked).length,pc=st.length?d/st.length*100:0;
+      s.querySelector('.sechead .bar i').style.width=pc+'%';
+      s.querySelector('.sc').textContent=d+' van '+st.length+' klaar';
+      const t=tiles[s.id]; t.querySelector('.bar i').style.width=pc+'%'; t.querySelector('em').textContent=d+'/'+st.length;
+      t.classList.toggle('complete',st.length>0&&d===st.length);
+    });
+    gEls.forEach(g=>{
+      const st=secs.filter(s=>s.dataset.g===g.dataset.g).flatMap(s=>[...s.querySelectorAll('.step')]),d=st.filter(x=>x.querySelector('input').checked).length;
+      g.querySelector('.gp .bar i').style.width=(st.length?d/st.length*100:0)+'%';
+      g.querySelector('.gp em').textContent=d+' van '+st.length+' klaar';
+    });
+  }
+  allSteps.forEach(s=>{
+    const cb=s.querySelector('input');
+    cb.checked=!!saved[s.dataset.id]; s.classList.toggle('done',cb.checked);
+    cb.addEventListener('change',()=>{
+      saved[s.dataset.id]=cb.checked; s.classList.toggle('done',cb.checked);
+      if(cb.checked) s.classList.remove('open');
+      try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}
+      update();
+    });
+    const tg=()=>s.classList.toggle('open');
+    s.querySelector('.ht').onclick=tg; s.querySelector('.chev').onclick=tg;
+  });
+  document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+    const t=b.parentElement.querySelector('pre').innerText;
+    b.textContent='Gekopieerd ✓'; setTimeout(()=>b.textContent='Kopieer',1500); let ok=false; try{const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();ok=document.execCommand('copy');a.remove()}catch(e){} if(!ok){try{navigator.clipboard.writeText(t)}catch(e){}} return;
+    b.textContent='Gekopieerd ✓'; setTimeout(()=>b.textContent='Kopieer',1500);
+  }));
+  function go(id){cur=id;try{history.replaceState(null,'',id?'#'+id:location.pathname)}catch(e){}route()}
+  let cur=(location.hash||'').slice(1);
+  function route(){
+    const id=cur, s=document.getElementById(id);
+    const show=s&&s.classList.contains('sec');
+    document.getElementById('home').hidden=!!show;
+    secs.forEach(x=>x.hidden=x!==s);
+    if(show){const f=s.querySelector('.step:not(.done)'); if(f&&!s.querySelector('.step.open')) f.classList.add('open')}
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',()=>{cur=location.hash.slice(1);route()});
+  update(); route();
+
+  const MSG=[[100,'Alles klaar, Anisa. Alles staat.'],[75,'Bijna. Nog een paar blokken.'],[50,'Halfweg. De rest gaat sneller.'],[25,'Een kwart klaar. Je bent vertrokken.'],[1,'Goed bezig. Eén blok per keer.'],[0,'Begin bij 01. Eén blok per keer.']];
+  const isDone=s=>{const st=[...s.querySelectorAll('.step')];return st.length>0&&st.every(x=>x.querySelector('input').checked)};
+  const prevDone={}; secs.forEach(s=>prevDone[s.id]=isDone(s));
+  let prevPct=null, tt;
+  function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('show'),2600)}
+  const baseUpdate=update;
+  update=function(){
+    baseUpdate();
+    const d=allSteps.filter(s=>s.querySelector('input').checked).length, pc=Math.round(d/allSteps.length*100);
+    document.getElementById('pct').textContent=pc+'%';
+    document.getElementById('msg').textContent=MSG.find(m=>pc>=m[0])[1];
+    let fresh=null;
+    secs.forEach(s=>{const c=isDone(s); s.classList.toggle('complete',c); if(c) s.querySelector('.sc').textContent='Klaar ✓'; if(c&&!prevDone[s.id]) fresh=s; prevDone[s.id]=c;});
+    if(prevPct!==null){
+      const hit=[25,50,75,100].find(m=>prevPct<m&&pc>=m);
+      if(hit===100) toast('Alles klaar, Anisa');
+      else if(fresh) toast(fresh.dataset.n+' '+fresh.dataset.t+' klaar ✓'+(hit?' · '+hit+'% van alles':''));
+      else if(hit) toast(hit+'% klaar. '+MSG.find(m=>hit>=m[0])[1]);
+    }
+    prevPct=pc;
+  };
+  update();
+</script>
+</body>
+</html>
