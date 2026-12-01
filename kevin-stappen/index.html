@@ -1750,7 +1750,7 @@ Pourquoi moi, et pas quelqu&#x27;un d&#x27;autre ?</pre><button class="copy" typ
   window.addEventListener('hashchange',()=>{cur=location.hash.slice(1);route()});
   update(); route();
 
-  const MSG=[[100,'Alles klaar, Kevin.'],[75,'Bijna. Nog een paar blokken.'],[50,'Halfweg. De rest gaat sneller.'],[25,'Een kwart klaar. Je bent vertrokken.'],[1,'Goed bezig. Eén blok per keer.'],[0,'Begin bij 01. Eén blok per keer.']];
+  const MSG=[[100,'Alles klaar, Kevin.'],[75,'Bijna. Nog een paar blokken.'],[50,'Halfweg. De rest gaat sneller.'],[25,'Een kwart klaar. Je bent vertrokken.'],[1,'Goed bezig. Eén blok per keer.'],[0,'Begin bij 00. Eén blok per keer.']];
   const isDone=s=>{const st=[...s.querySelectorAll('.step')];return st.length>0&&st.every(x=>x.querySelector('input').checked)};
   const prevDone={}; secs.forEach(s=>prevDone[s.id]=isDone(s));
   let prevPct=null, tt;
